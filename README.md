@@ -6,7 +6,10 @@ Minimalist personal portfolio for an iOS developer and Apple Developer Academy a
 
 - **Interactive glyph field (hero)**: shifting purple monospace characters with falling light trails, a mouse lens that enlarges and pushes glyphs outward, glyphs that fly out of the screen, and several hidden words (SWIFTUI, UIKIT, AI × IoT, ...) decoding at once
 - **Skills solar system**: skill logos orbit an "iOS" sun as glass badges on three tilted orbits (iOS Core, Exploring, Beyond iOS). Hover a logo to slow the system and see its details; the orbit legend also works for touch and keyboard users
-- **Motion**: parallax glass chips, scroll-reveal animations, and support for `prefers-reduced-motion`
+- **Projects as case studies**: iPhone-style mockups with screenshots (or a styled placeholder), plus optional problem, role, outcome, stack, and links
+- **About timeline** and a **contact card** whose links (email, GitHub, LinkedIn, CV) come from `src/data/profile.ts`
+- **Motion**: a short decoding intro, section titles that decode on scroll, a scroll progress bar, a cursor glow, parallax glass chips, and support for `prefers-reduced-motion`
+- **Mobile friendly**: a menu button on small screens and a solar system that scales down cleanly
 - **No WebGL required**: both visuals are drawn with Canvas 2D, so they work even with hardware acceleration turned off, and they pause while off screen
 
 ## Tech stack
@@ -17,6 +20,7 @@ Minimalist personal portfolio for an iOS developer and Apple Developer Academy a
 | Styling   | Tailwind CSS v4            |
 | Animation | Motion, Canvas 2D          |
 | Icons     | Simple Icons, Lucide       |
+| Font      | Inter (self-hosted)        |
 
 ## Getting started
 
@@ -32,16 +36,16 @@ npm run build    # production build in dist/
 src/
 ├── components/
 │   ├── layout/   # Navbar, Footer
-│   └── ui/       # GlyphField, SolarSystem, GlassChip, SectionTitle
+│   └── ui/       # GlyphField, SolarSystem, PhoneMockup, Intro, ...
 ├── sections/     # Hero, About, Skills, Projects, Contact
-├── data/         # Content: projects.ts, skills.ts (orbit, color, and logo per skill)
-├── hooks/
+├── data/         # Content: profile.ts, projects.ts, skills.ts
+├── hooks/        # useDecode
 ├── lib/
 ├── styles/       # globals.css (theme tokens)
 └── types/
 ```
 
-To update content, edit `src/data/projects.ts` and `src/data/skills.ts`.
+To update content, edit the files in `src/data/`: your links in `profile.ts`, case studies in `projects.ts`, and skills in `skills.ts`.
 
 ## Credits
 
