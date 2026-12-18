@@ -6,6 +6,11 @@ export interface Project {
   image?: string;
 }
 
+/** Procedural surface painted on a skill planet. */
+export type PlanetSurface = "bands" | "grid" | "facets" | "neural" | "continents" | "globe" | "pixel" | "lava" | "craters" | "circuit";
+/** Decoration drawn around a skill planet. */
+export type PlanetExtra = "ring" | "moon" | "atom" | "satellites" | "pulse";
+
 export interface Skill {
   /** short label shown next to the planet */
   label: string;
@@ -15,4 +20,6 @@ export interface Skill {
   orbit: 0 | 1 | 2;
   /** planet color */
   color: string;
+  /** planet look */
+  planet: { surface: PlanetSurface; extra?: PlanetExtra };
 }
