@@ -1,23 +1,21 @@
-# Portfolio
+# Derick Norlan — Portfolio
 
-Minimalist personal portfolio with interactive 3D, built for an iOS developer exploring mobile, AI, and IoT.
+Minimalist personal portfolio for an iOS developer and Apple Developer Academy alumnus exploring mobile, AI, and IoT.
 
 ## Features
 
-- **3D hero**: a procedural clay-style avatar that waves, blinks, and follows the cursor, next to a refractive glass knot
-- **3D keyboard skills**: each key is a skill; click one to see its details, or press the space bar to jump to Contact
-- **Parallax and motion**: layered glass chips, scroll-reveal animations, and support for `prefers-reduced-motion`
-- **Graceful fallback**: if WebGL is unavailable, the site still works and the keyboard switches to a 2D grid
-- **Performance**: 3D scenes are lazy-loaded and pause rendering while off screen
+- **Interactive glyph field (hero)**: shifting purple monospace characters with falling light trails, a mouse lens that enlarges and pushes glyphs outward, glyphs that fly out of the screen, and several hidden words (SWIFTUI, UIKIT, AI × IoT, ...) decoding at once
+- **Skills solar system**: skills orbit an "iOS" sun on three tilted orbits (iOS Core, Exploring, Web & Tools). Hover a planet to slow the system and see its details; the orbit legend also works for touch and keyboard users
+- **Motion**: parallax glass chips, scroll-reveal animations, and support for `prefers-reduced-motion`
+- **No WebGL required**: both visuals are drawn with Canvas 2D, so they work even with hardware acceleration turned off, and they pause while off screen
 
 ## Tech stack
 
-| Area      | Tools                                     |
-| --------- | ----------------------------------------- |
-| Framework | React 19, TypeScript, Vite                |
-| Styling   | Tailwind CSS v4                           |
-| 3D        | Three.js, React Three Fiber, Drei         |
-| Animation | Motion                                    |
+| Area      | Tools                      |
+| --------- | -------------------------- |
+| Framework | React 19, TypeScript, Vite |
+| Styling   | Tailwind CSS v4            |
+| Animation | Motion, Canvas 2D          |
 
 ## Getting started
 
@@ -33,12 +31,11 @@ npm run build    # production build in dist/
 src/
 ├── components/
 │   ├── layout/   # Navbar, Footer
-│   ├── three/    # 3D scenes: Avatar, HeroScene, Keyboard, Safe3D
-│   └── ui/       # Reusable UI: SectionTitle, GlassChip
+│   └── ui/       # GlyphField, SolarSystem, GlassChip, SectionTitle
 ├── sections/     # Hero, About, Skills, Projects, Contact
-├── data/         # Content: projects.ts, skills.ts
-├── hooks/        # useInView
-├── lib/          # webgl detection
+├── data/         # Content: projects.ts, skills.ts (orbit + planet color per skill)
+├── hooks/
+├── lib/
 ├── styles/       # globals.css (theme tokens)
 └── types/
 ```
