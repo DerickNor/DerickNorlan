@@ -17,7 +17,7 @@ export default function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-6xl px-6 py-32">
       <SectionTitle>Skills</SectionTitle>
-      <p className="-mt-6 mb-10 text-muted">Tekan tombol keyboard-nya.</p>
+      <p className="-mt-6 mb-10 text-muted">Press a key to explore.</p>
 
       <div className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
         <div ref={canvasRef} className="h-[380px] md:h-[480px]">
