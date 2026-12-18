@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import SectionTitle from "@/components/ui/SectionTitle";
 import SolarSystem from "@/components/ui/SolarSystem";
 import { ORBITS, skills } from "@/data/skills";
+import type { Skill } from "@/types";
 
 export default function Skills() {
   const [selected, setSelected] = useState(0);
@@ -31,11 +32,13 @@ export default function Skills() {
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.25 }}
             >
-              <p className="flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-accent">
-                <span className="h-2.5 w-2.5 rounded-full" style={{ background: skill.color, boxShadow: `0 0 10px ${skill.color}` }} />
-                {ORBITS[skill.orbit]}
-              </p>
-              <h3 className="mt-2 text-3xl font-semibold tracking-tight">{skill.name}</h3>
+              <div className="flex items-center gap-4">
+                <SkillIcon skill={skill} className="h-14 w-14 rounded-2xl p-3" />
+                <div>
+                  <p className="text-sm uppercase tracking-[0.2em] text-accent">{ORBITS[skill.orbit]}</p>
+                  <h3 className="mt-1 text-3xl font-semibold tracking-tight">{skill.name}</h3>
+                </div>
+              </div>
               <p className="mt-4 text-lg text-muted">{skill.description}</p>
             </motion.div>
           </AnimatePresence>
@@ -60,7 +63,7 @@ export default function Skills() {
                           active === i ? "border-white/30 bg-white/10 text-fg" : "border-white/10 text-muted hover:text-fg"
                         }`}
                       >
-                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: s.color }} />
+                        <SkillIcon skill={s} className="h-4 w-4" bare />
                         {s.label}
                       </button>
                     ),
@@ -72,5 +75,17 @@ export default function Skills() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Skill logo as inline SVG (trusted markup from the icon packages), tinted with the skill color. */
+function SkillIcon({ skill, className = "", bare = false }: { skill: Skill; className?: string; bare?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`inline-flex shrink-0 [&>svg]:h-full [&>svg]:w-full ${bare ? "" : "border border-white/10 bg-white/[0.04]"} ${className}`}
+      style={{ color: skill.color, boxShadow: bare ? undefined : `0 0 24px -6px ${skill.color}` }}
+      dangerouslySetInnerHTML={{ __html: skill.icon }}
+    />
   );
 }
