@@ -214,7 +214,8 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
         ctx.setLineDash([]);
       }
 
-      // label (flips to the left near the right edge)
+      // label (flips to the left near the right edge); small canvases only label the active badge
+      if (W < 560 && !isActive) return;
       ctx.globalAlpha = isActive ? 1 : 0.35 + 0.5 * depth;
       ctx.fillStyle = isActive ? "#ffffff" : "#d9d6e8";
       ctx.font = `${isActive ? 600 : 500} ${W < 520 ? 11 : 12}px Inter, ui-sans-serif, system-ui, sans-serif`;
@@ -274,7 +275,8 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
       // slow down on hover, tilt with the mouse
       timeScale += ((hovered !== null ? 0.12 : 1) - timeScale) * Math.min(1, dt * 4);
       if (!reduce) clock += dt * timeScale;
-      const tiltTarget = pointer.inside && !reduce ? 0.32 + (pointer.y / H) * 0.22 : 0.42;
+      const baseTilt = W < 560 ? 0.55 : 0.42;
+      const tiltTarget = pointer.inside && !reduce ? baseTilt - 0.1 + (pointer.y / H) * 0.22 : baseTilt;
       tilt += (tiltTarget - tilt) * Math.min(1, dt * 3);
 
       const cx = W / 2;
@@ -328,7 +330,8 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
         const angle = (k / counts[s.orbit]) * Math.PI * 2 + s.orbit * 0.9 + clock * ORBIT_SPEED[s.orbit];
         const z = Math.sin(angle);
         const rx = radii[s.orbit];
-        const size = BADGE_RADIUS[s.orbit] * (0.78 + 0.32 * ((z + 1) / 2)) * (i === activeIdx ? 1.3 : 1);
+        const fit = Math.min(1, Math.max(0.6, W / 640)); // smaller badges on narrow screens
+        const size = BADGE_RADIUS[s.orbit] * fit * (0.78 + 0.32 * ((z + 1) / 2)) * (i === activeIdx ? 1.3 : 1);
         return { i, x: cx + Math.cos(angle) * rx, y: cy + Math.sin(angle) * rx * tilt, r: size, z, angle };
       });
       const activeOrbit = list[activeIdx]?.orbit;
