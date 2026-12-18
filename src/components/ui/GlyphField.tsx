@@ -6,33 +6,38 @@ import { useEffect, useRef } from "react";
  * - karakter berganti & berdenyut, tepi memudar (vignette)
  * - "hujan" cahaya yang turun per kolom
  * - lensa mouse: karakter di dekat kursor membesar, menyala & terdorong keluar
- * - klik/tap: gelombang kejut + karakter terbang "keluar dari layar"
- * - kata tersembunyi sesekali ter-decode di tengah (SWIFT, AI × IoT, …)
+ * - sesekali karakter "melompat" keluar dari layar ke arah penonton
+ * - beberapa kata ter-decode bersamaan di tempat berbeda (SWIFTUI, UIKIT, …)
  */
 
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=-_<>[]{}()!?:;/|~".split("");
-const WORDS = ["SWIFT", "SWIFTUI", "UIKIT", "AI × IoT", "iOS DEV", "BUILD", "HELLO"];
+const WORDS = ["SWIFTUI", "UIKIT", "SWIFT", "XCODE", "AI × IoT", "iOS", "CORE ML", "BUILD"];
 
 const FONT_SIZE = 20;
 const CELL_W = 15;
 const CELL_H = 30;
 const FAMILY = 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace';
+
 const LENS_R = 95; // radius lensa mouse (px)
 const LENS_SCALE = 0.55; // pembesaran maksimum di pusat lensa
 const LENS_PUSH = 9; // dorongan keluar (px)
-const WAVE_SPEED = 520; // px per detik
-const WAVE_LIFE = 1.6; // detik
+
+const MAX_WORDS = 3; // kata yang tampil bersamaan
+const LETTER_STAGGER = 0.045; // jeda antar huruf saat decode (detik)
+const DECODE_DELAY = 0.25; // fase acak sebelum huruf pertama muncul
+const WORD_HOLD = 1.7; // lama kata terbaca
 
 // Palet: ungu gelap → ungu terang → hampir putih (untuk sorotan)
+const MAX_B = 1.75;
 const STOPS: [number, [number, number, number]][] = [
   [0, [38, 31, 72]],
   [0.5, [88, 72, 170]],
   [1, [157, 135, 255]],
-  [1.75, [246, 243, 255]],
+  [MAX_B, [246, 243, 255]],
 ];
 const PALETTE_SIZE = 48;
 const PALETTE = Array.from({ length: PALETTE_SIZE }, (_, i) => {
-  const b = (i / (PALETTE_SIZE - 1)) * 1.75;
+  const b = (i / (PALETTE_SIZE - 1)) * MAX_B;
   let k = 0;
   while (k < STOPS.length - 2 && b > STOPS[k + 1][0]) k++;
   const [b0, c0] = STOPS[k];
@@ -41,7 +46,7 @@ const PALETTE = Array.from({ length: PALETTE_SIZE }, (_, i) => {
   const c = c0.map((v, j) => Math.round(v + (c1[j] - v) * t));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 });
-const colorFor = (b: number) => PALETTE[Math.max(0, Math.min(PALETTE_SIZE - 1, Math.round((b / 1.75) * (PALETTE_SIZE - 1))))];
+const colorFor = (b: number) => PALETTE[Math.max(0, Math.min(PALETTE_SIZE - 1, Math.round((b / MAX_B) * (PALETTE_SIZE - 1))))];
 
 const randChar = () => (Math.random() * CHARS.length) | 0;
 const smoothstep = (a: number, b: number, x: number) => {
@@ -50,9 +55,8 @@ const smoothstep = (a: number, b: number, x: number) => {
 };
 
 type Particle = { x: number; y: number; vx: number; vy: number; z: number; vz: number; ch: string; life: number; max: number };
-type Wave = { x: number; y: number; t: number };
 type Drop = { col: number; y: number; speed: number; len: number };
-type Word = { cells: number[]; letters: string[]; start: number; hold: number; row: number; c0: number; c1: number };
+type Word = { id: number; cells: number[]; letters: string[]; start: number; row: number; c0: number; c1: number };
 
 export default function GlyphField({ className = "" }: { className?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -72,15 +76,15 @@ export default function GlyphField({ className = "" }: { className?: string }) {
     let flash = new Float32Array(0);
     let dropBoost = new Float32Array(0);
     let vig = new Float32Array(0);
-    let lock = new Int16Array(0); // -1 = bebas, selain itu = index huruf kata
-    let glowList = new Int32Array(0);
+    let lockWord = new Int16Array(0); // id kata yang memakai sel ini (-1 = bebas)
+    let lockLetter = new Int16Array(0); // index huruf dalam kata
 
     const particles: Particle[] = [];
-    const waves: Wave[] = [];
     const drops: Drop[] = [];
-    let word: Word | null = null;
-    let wordIdx = 0;
-    let nextWordAt = 1.2;
+    const words = new Map<number, Word>();
+    let nextWordId = 0;
+    let wordCursor = 0;
+    let nextWordAt = 0.4;
     let nextPopAt = 0.8;
 
     const pointer = { x: 0, y: 0, active: false, inf: 0 };
@@ -109,8 +113,8 @@ export default function GlyphField({ className = "" }: { className?: string }) {
       flash = new Float32Array(n);
       dropBoost = new Float32Array(n);
       vig = new Float32Array(n);
-      lock = new Int16Array(n).fill(-1);
-      glowList = new Int32Array(n);
+      lockWord = new Int16Array(n).fill(-1);
+      lockLetter = new Int16Array(n);
       for (let i = 0; i < n; i++) {
         chars[i] = randChar();
         target[i] = bright[i] = Math.pow(Math.random(), 1.6);
@@ -118,92 +122,94 @@ export default function GlyphField({ className = "" }: { className?: string }) {
         const ey = (cellY(i) - H / 2) / (H / 2);
         vig[i] = 1 - smoothstep(0.45, 1.0, Math.sqrt(ex * ex + ey * ey * 0.8));
       }
-      word = null;
+      words.clear();
     };
 
-    // ---------- efek ----------
-    const spawnParticle = (i: number, burst = 1) => {
+    // ---------- kata ----------
+    /** Cari tempat yang cukup terlihat (tidak di tepi pudar) & tidak berdekatan dengan kata lain. */
+    const placeWord = (len: number) => {
+      const marginC = Math.max(2, Math.floor(cols * 0.16));
+      const marginR = Math.max(1, Math.floor(rows * 0.18));
+      const span = cols - len - marginC * 2;
+      if (span < 0) return null;
+      for (let tries = 0; tries < 24; tries++) {
+        const row = marginR + Math.floor(Math.random() * Math.max(1, rows - marginR * 2));
+        const col = marginC + Math.floor(Math.random() * (span + 1));
+        let clash = false;
+        for (const w of words.values()) {
+          if (Math.abs(w.row - row) <= 2 && col <= w.c1 + 3 && col + len - 1 >= w.c0 - 3) {
+            clash = true;
+            break;
+          }
+        }
+        if (!clash) return { row, col };
+      }
+      return null;
+    };
+
+    const startWord = (t: number) => {
+      const text = WORDS[wordCursor++ % WORDS.length];
+      const spot = placeWord(text.length);
+      if (!spot) return;
+      const id = nextWordId++;
+      const cells: number[] = [];
+      const letters: string[] = [];
+      [...text].forEach((ch, j) => {
+        if (ch === " ") return;
+        const i = spot.row * cols + spot.col + j;
+        lockWord[i] = id;
+        lockLetter[i] = cells.length;
+        cells.push(i);
+        letters.push(ch);
+      });
+      words.set(id, { id, cells, letters, start: t, row: spot.row, c0: spot.col, c1: spot.col + text.length - 1 });
+    };
+
+    const releaseWord = (w: Word) => {
+      for (const i of w.cells) {
+        lockWord[i] = -1;
+        flash[i] = 0.9;
+      }
+      words.delete(w.id);
+    };
+
+    // ---------- partikel "keluar dari layar" ----------
+    const spawnParticle = (i: number) => {
       const x = cellX(i), y = cellY(i);
-      const dx = x - W / 2, dy = y - H / 2;
       particles.push({
         x, y,
-        vx: dx * 0.5 * burst + (Math.random() - 0.5) * 60,
-        vy: dy * 0.5 * burst + (Math.random() - 0.5) * 60 - 10,
+        vx: (x - W / 2) * 0.5 + (Math.random() - 0.5) * 60,
+        vy: (y - H / 2) * 0.5 + (Math.random() - 0.5) * 60 - 10,
         z: 0,
         vz: 0.8 + Math.random() * 0.6,
         ch: CHARS[chars[i]],
         life: 0,
         max: 1.1 + Math.random() * 0.6,
       });
-      // sel asal jadi "kosong" sejenak
       bright[i] = 0;
       chars[i] = randChar();
     };
 
-    const startWord = (t: number) => {
-      const text = WORDS[wordIdx++ % WORDS.length];
-      if (text.length > cols - 4) return;
-      const margin = Math.max(2, Math.floor(cols * 0.18));
-      const span = Math.max(0, cols - text.length - margin * 2);
-      const col = margin + Math.floor(Math.random() * (span + 1));
-      const midRow = Math.floor(rows / 2);
-      const row = Math.max(1, Math.min(rows - 2, midRow + Math.round((Math.random() - 0.5) * rows * 0.4)));
-      const cells: number[] = [];
-      const letters: string[] = [];
-      [...text].forEach((ch, j) => {
-        if (ch === " ") return;
-        const i = row * cols + col + j;
-        cells.push(i);
-        letters.push(ch);
-        lock[i] = cells.length - 1;
-      });
-      word = { cells, letters, start: t, hold: 2.2, row, c0: col, c1: col + text.length - 1 };
-    };
-
-    const releaseWord = () => {
-      if (!word) return;
-      for (const i of word.cells) {
-        lock[i] = -1;
-        flash[i] = 0.9;
-      }
-      word = null;
-    };
-
-    // ---------- input ----------
-    const toLocal = (e: PointerEvent) => {
-      const r = wrap.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
-    };
+    // ---------- input (hover saja) ----------
     const onMove = (e: PointerEvent) => {
-      const p = toLocal(e);
-      pointer.x = p.x;
-      pointer.y = p.y;
-      pointer.active = true;
+      const r = wrap.getBoundingClientRect();
+      pointer.x = e.clientX - r.left;
+      pointer.y = e.clientY - r.top;
+      pointer.active = e.pointerType === "mouse";
     };
     const onLeave = () => {
       pointer.active = false;
     };
-    const onDown = (e: PointerEvent) => {
-      const p = toLocal(e);
-      if (reduce) return;
-      waves.push({ x: p.x, y: p.y, t: performance.now() / 1000 });
-      if (waves.length > 4) waves.shift();
-      // karakter di dekat titik klik terbang keluar
-      const c0 = Math.round((p.x - ox) / CELL_W), r0 = Math.round((p.y - oy) / CELL_H);
-      for (let k = 0; k < 14; k++) {
-        const c = c0 + Math.round((Math.random() - 0.5) * 6);
-        const r = r0 + Math.round((Math.random() - 0.5) * 4);
-        if (c >= 0 && c < cols && r >= 0 && r < rows) spawnParticle(r * cols + c, 1.6);
-      }
-    };
     wrap.addEventListener("pointermove", onMove);
     wrap.addEventListener("pointerleave", onLeave);
-    wrap.addEventListener("pointerdown", onDown);
 
     // ---------- loop ----------
     let raf = 0;
     let visible = true;
     let last = performance.now() / 1000;
+    let glow = new Int32Array(0);
+    let drawB = new Float32Array(0), drawS = new Float32Array(0), drawX = new Float32Array(0), drawY = new Float32Array(0);
+    const drawCh: string[] = [];
 
     const frame = () => {
       raf = requestAnimationFrame(frame);
@@ -211,18 +217,22 @@ export default function GlyphField({ className = "" }: { className?: string }) {
       const dt = Math.min(0.05, t - last);
       last = t;
       if (!n) return;
+      if (drawB.length !== n) {
+        drawB = new Float32Array(n);
+        drawS = new Float32Array(n);
+        drawX = new Float32Array(n);
+        drawY = new Float32Array(n);
+        glow = new Int32Array(n);
+      }
 
       // ganti karakter & target kecerahan secara acak
       const scramble = n * (reduce ? 0.04 : 0.7) * dt;
       for (let k = 0; k < scramble; k++) {
         const i = (Math.random() * n) | 0;
-        if (lock[i] < 0) chars[i] = randChar();
+        if (lockWord[i] < 0) chars[i] = randChar();
       }
       const retarget = n * 0.3 * dt;
-      for (let k = 0; k < retarget; k++) {
-        const i = (Math.random() * n) | 0;
-        target[i] = Math.pow(Math.random(), 1.6);
-      }
+      for (let k = 0; k < retarget; k++) target[(Math.random() * n) | 0] = Math.pow(Math.random(), 1.6);
       const ease = Math.min(1, dt * 3);
       const decay = Math.exp(-dt * 2.5);
       for (let i = 0; i < n; i++) {
@@ -245,40 +255,35 @@ export default function GlyphField({ className = "" }: { className?: string }) {
             if (r < 0 || r >= rows) continue;
             const i = r * cols + drop.col;
             dropBoost[i] = Math.max(dropBoost[i], (1 - k / drop.len) * 0.9);
-            if (k === 0 && lock[i] < 0 && Math.random() < 0.5) chars[i] = randChar();
+            if (k === 0 && lockWord[i] < 0 && Math.random() < 0.5) chars[i] = randChar();
           }
           if (head - drop.len > rows) drops.splice(d, 1);
         }
       }
 
-      // kata tersembunyi
-      if (!word && t > nextWordAt && !reduce) startWord(t);
-      if (word) {
-        const age = t - word.start;
-        const total = word.letters.length * 0.07 + 0.4 + word.hold;
-        if (age > total) {
-          releaseWord();
-          nextWordAt = t + 2.2 + Math.random() * 1.5;
-        }
+      // kata-kata: beberapa sekaligus, muncul bergantian
+      for (const w of words.values()) {
+        if (t - w.start > DECODE_DELAY + w.letters.length * LETTER_STAGGER + WORD_HOLD) releaseWord(w);
+      }
+      if (!reduce && words.size < MAX_WORDS && t > nextWordAt) {
+        startWord(t);
+        nextWordAt = t + 0.45 + Math.random() * 0.5;
       }
 
-      // karakter "melompat" keluar layar secara berkala
+      // karakter melompat keluar layar secara berkala
       if (!reduce && t > nextPopAt) {
         nextPopAt = t + 0.5 + Math.random() * 0.9;
         for (let tries = 0; tries < 20; tries++) {
           const i = (Math.random() * n) | 0;
-          if (vig[i] > 0.7 && lock[i] < 0 && bright[i] > 0.5) {
+          if (vig[i] > 0.7 && lockWord[i] < 0 && bright[i] > 0.5) {
             spawnParticle(i);
             break;
           }
         }
       }
 
-      // lensa mouse muncul/hilang dengan halus
+      // lensa & kemiringan 3D mengikuti mouse
       pointer.inf += ((pointer.active ? 1 : 0) - pointer.inf) * Math.min(1, dt * 6);
-      while (waves.length && t - waves[0].t > WAVE_LIFE) waves.shift();
-
-      // kemiringan 3D mengikuti mouse
       if (!reduce) {
         const tx = pointer.active ? (pointer.x / W - 0.5) * 12 : 0;
         const ty = pointer.active ? -(pointer.y / H - 0.5) * 9 : 0;
@@ -287,141 +292,104 @@ export default function GlyphField({ className = "" }: { className?: string }) {
         canvas.style.transform = `perspective(900px) rotateX(${tilt.y.toFixed(2)}deg) rotateY(${tilt.x.toFixed(2)}deg)`;
       }
 
-      // ---------- render ----------
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.font = `500 ${FONT_SIZE}px ${FAMILY}`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.shadowBlur = 0;
-
-      let glowCount = 0;
+      // ---------- hitung tampilan tiap sel ----------
       const lensR2 = LENS_R * LENS_R;
-      const wordAge = word ? t - word.start : 0;
-
+      let glowCount = 0;
       for (let i = 0; i < n; i++) {
-        const a = vig[i];
-        if (a < 0.02) continue;
+        if (vig[i] < 0.02) {
+          drawB[i] = -1;
+          continue;
+        }
         const x = cellX(i), y = cellY(i);
         let b = bright[i] * 0.85 + flash[i] + dropBoost[i];
         let s = 1, dx = 0, dy = 0;
         let ch = CHARS[chars[i]];
 
         // spotlight: redupkan sekitar kata supaya terbaca jelas
-        if (word && lock[i] < 0) {
+        if (words.size && lockWord[i] < 0) {
           const r = (i / cols) | 0, c = i % cols;
-          if (Math.abs(r - word.row) <= 1 && c >= word.c0 - 2 && c <= word.c1 + 2) {
-            const fade = Math.min(1, wordAge / 0.4);
-            b *= 1 - 0.65 * fade;
+          for (const w of words.values()) {
+            if (Math.abs(r - w.row) <= 1 && c >= w.c0 - 2 && c <= w.c1 + 2) {
+              b *= 1 - 0.65 * Math.min(1, (t - w.start) / 0.3);
+              break;
+            }
           }
         }
 
-        // lensa mouse: membesar, menyala, terdorong keluar
+        // lensa mouse
         if (pointer.inf > 0.01) {
           const ddx = x - pointer.x, ddy = y - pointer.y;
           const d2 = ddx * ddx + ddy * ddy;
           if (d2 < lensR2 * 4) {
             const f = Math.exp(-d2 / lensR2) * pointer.inf;
-            b += f * 1.0;
+            b += f;
             if (!reduce) {
               s += f * LENS_SCALE;
               const d = Math.sqrt(d2) || 1;
               dx = (ddx / d) * f * LENS_PUSH;
               dy = (ddy / d) * f * LENS_PUSH;
-              if (lock[i] < 0 && Math.random() < f * dt * 10) chars[i] = randChar();
+              if (lockWord[i] < 0 && Math.random() < f * dt * 10) chars[i] = randChar();
             }
           }
         }
 
-        // gelombang kejut dari klik
-        for (let w = 0; w < waves.length; w++) {
-          const wave = waves[w];
-          const age = t - wave.t;
-          const ddx = x - wave.x, ddy = y - wave.y;
-          const band = Math.abs(Math.sqrt(ddx * ddx + ddy * ddy) - age * WAVE_SPEED);
-          if (band < 46) {
-            const f = (1 - band / 46) * (1 - age / WAVE_LIFE);
-            b += f * 1.1;
-            s += f * 0.7;
-            if (lock[i] < 0 && Math.random() < f * 0.25) chars[i] = randChar();
-          }
-        }
-
         // huruf kata yang sedang ter-decode
-        if (lock[i] >= 0 && word) {
-          const j = lock[i];
-          const reveal = j * 0.07 + 0.4;
-          if (wordAge < reveal) {
-            ch = CHARS[randChar()];
-            b = Math.max(b, 0.9);
-          } else {
-            ch = word.letters[j];
-            const pop = Math.max(0, 1 - (wordAge - reveal) / 0.25);
-            b = 1.55;
-            s = Math.max(s, 1.15 + pop * 0.5);
+        const wid = lockWord[i];
+        if (wid >= 0) {
+          const w = words.get(wid);
+          if (w) {
+            const j = lockLetter[i];
+            const age = t - w.start;
+            const reveal = DECODE_DELAY + j * LETTER_STAGGER;
+            if (age < reveal) {
+              ch = CHARS[randChar()];
+              b = Math.max(b, 0.95);
+            } else {
+              ch = w.letters[j];
+              b = MAX_B;
+              s = Math.max(s, 1.12 + Math.max(0, 1 - (age - reveal) / 0.2) * 0.45);
+            }
           }
         }
 
-        if (b > 1.15 || lock[i] >= 0) {
-          glowList[glowCount++] = i; // digambar di pass glow
-          continue;
-        }
-        ctx.globalAlpha = a;
-        ctx.fillStyle = colorFor(b);
-        ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (x + dx), dpr * (y + dy));
-        ctx.fillText(ch, 0, 0);
+        drawB[i] = b;
+        drawS[i] = s;
+        drawX[i] = x + dx;
+        drawY[i] = y + dy;
+        drawCh[i] = ch;
+        if (b > 1.15 || wid >= 0) glow[glowCount++] = i;
       }
 
-      // pass glow (sel paling terang) — shadowBlur mahal, jadi hanya untuk sedikit sel
+      // ---------- render ----------
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = `500 ${FONT_SIZE}px ${FAMILY}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // pass 1: sel biasa
+      ctx.shadowBlur = 0;
+      for (let i = 0; i < n; i++) {
+        const b = drawB[i];
+        if (b < 0 || b > 1.15 || lockWord[i] >= 0) continue;
+        ctx.globalAlpha = vig[i];
+        ctx.fillStyle = colorFor(b);
+        ctx.setTransform(dpr * drawS[i], 0, 0, dpr * drawS[i], dpr * drawX[i], dpr * drawY[i]);
+        ctx.fillText(drawCh[i], 0, 0);
+      }
+
+      // pass 2: sel paling terang dengan glow (shadowBlur mahal → hanya sedikit sel)
       ctx.shadowColor = "rgba(150,125,255,0.9)";
       for (let g = 0; g < glowCount; g++) {
-        const i = glowList[g];
-        const x = cellX(i), y = cellY(i);
-        let b = bright[i] * 0.85 + flash[i] + dropBoost[i];
-        let s = 1, dx = 0, dy = 0;
-        let ch = CHARS[chars[i]];
-        if (pointer.inf > 0.01) {
-          const ddx = x - pointer.x, ddy = y - pointer.y;
-          const d2 = ddx * ddx + ddy * ddy;
-          const f = Math.exp(-d2 / lensR2) * pointer.inf;
-          b += f;
-          if (!reduce) {
-            s += f * LENS_SCALE;
-            const d = Math.sqrt(d2) || 1;
-            dx = (ddx / d) * f * LENS_PUSH;
-            dy = (ddy / d) * f * LENS_PUSH;
-          }
-        }
-        for (const wave of waves) {
-          const age = t - wave.t;
-          const ddx = x - wave.x, ddy = y - wave.y;
-          const band = Math.abs(Math.sqrt(ddx * ddx + ddy * ddy) - age * WAVE_SPEED);
-          if (band < 46) {
-            const f = (1 - band / 46) * (1 - age / WAVE_LIFE);
-            b += f * 1.1;
-            s += f * 0.7;
-          }
-        }
-        if (lock[i] >= 0 && word) {
-          const j = lock[i];
-          const reveal = j * 0.07 + 0.4;
-          if (wordAge >= reveal) {
-            ch = word.letters[j];
-            const pop = Math.max(0, 1 - (wordAge - reveal) / 0.25);
-            b = 1.75;
-            s = Math.max(s, 1.15 + pop * 0.5);
-          } else {
-            b = Math.max(b, 0.9);
-          }
-        }
+        const i = glow[g];
         ctx.globalAlpha = Math.min(1, vig[i] + 0.25);
-        ctx.shadowBlur = (lock[i] >= 0 ? 18 : 10) * dpr;
-        ctx.fillStyle = colorFor(b);
-        ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (x + dx), dpr * (y + dy));
-        ctx.fillText(ch, 0, 0);
+        ctx.shadowBlur = (lockWord[i] >= 0 ? 18 : 10) * dpr;
+        ctx.fillStyle = colorFor(drawB[i]);
+        ctx.setTransform(dpr * drawS[i], 0, 0, dpr * drawS[i], dpr * drawX[i], dpr * drawY[i]);
+        ctx.fillText(drawCh[i], 0, 0);
       }
 
-      // partikel: membesar seolah mendekat ke penonton ("keluar dari layar")
+      // pass 3: partikel membesar seolah mendekat ke penonton
       ctx.shadowBlur = 14 * dpr;
       for (let p = particles.length - 1; p >= 0; p--) {
         const q = particles[p];
@@ -476,12 +444,11 @@ export default function GlyphField({ className = "" }: { className?: string }) {
       document.removeEventListener("visibilitychange", onVis);
       wrap.removeEventListener("pointermove", onMove);
       wrap.removeEventListener("pointerleave", onLeave);
-      wrap.removeEventListener("pointerdown", onDown);
     };
   }, []);
 
   return (
-    <div ref={wrapRef} className={`relative h-full w-full cursor-crosshair select-none ${className}`} aria-hidden>
+    <div ref={wrapRef} className={`relative h-full w-full select-none ${className}`} aria-hidden>
       <canvas ref={canvasRef} className="absolute inset-0 will-change-transform" />
     </div>
   );

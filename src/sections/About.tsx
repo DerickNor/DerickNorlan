@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import SectionTitle from "@/components/ui/SectionTitle";
 
 const highlights = [
-  { label: "Currently", value: "Learner at Apple Developer Academy" },
+  { label: "Alumni", value: "Apple Developer Academy" },
   { label: "Building with", value: "Swift · SwiftUI · UIKit" },
   { label: "Exploring", value: "AI × IoT" },
 ];
@@ -22,8 +22,8 @@ export default function About() {
         >
           <p>
             I started out building web and app projects in college, learning how software comes together{" "}
-            <span className="text-fg">end-to-end</span>. Today I'm a Learner at{" "}
-            <span className="text-fg">Apple Developer Academy</span>, building with Swift, SwiftUI, and UIKit through
+            <span className="text-fg">end-to-end</span>. As an alumnus of{" "}
+            <span className="text-fg">Apple Developer Academy</span>, I built with Swift, SwiftUI, and UIKit through
             Challenge Based Learning: start from a real problem, then ideate, prototype, and iterate with a team.
           </p>
           <p>
