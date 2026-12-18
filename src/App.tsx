@@ -1,3 +1,12 @@
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+
 export default function App() {
-  return <main />;
+  return (
+    <>
+      <Navbar />
+      <main></main>
+      <Footer />
+    </>
+  );
 }
