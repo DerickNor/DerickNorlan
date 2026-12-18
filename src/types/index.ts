@@ -11,7 +11,7 @@ export interface Skill {
   label: string;
   name: string;
   description: string;
-  /** orbit index: 0 = iOS Core, 1 = Exploring, 2 = Web & Tools */
+  /** orbit index: 0 = iOS Core, 1 = Exploring, 2 = Beyond iOS */
   orbit: 0 | 1 | 2;
   /** brand or accent color */
   color: string;

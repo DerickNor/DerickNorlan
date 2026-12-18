@@ -1,9 +1,9 @@
-import { siGit, siHtml5, siReact, siSwift, siTypescript, siXcode, type SimpleIcon } from "simple-icons";
+import { siFlutter, siGit, siHtml5, siPhp, siReact, siSwift, siTypescript, siXcode, type SimpleIcon } from "simple-icons";
 import { AppWindow, Brain, Cpu, Gamepad2, Layers, Lightbulb } from "lucide-static";
 import type { Skill } from "@/types";
 
 /** Orbit names, from the inner orbit to the outer one. */
-export const ORBITS = ["iOS Core", "Exploring", "Web & Tools"] as const;
+export const ORBITS = ["iOS Core", "Exploring", "Beyond iOS"] as const;
 
 /** Brand logo from Simple Icons (CC0), as SVG drawn with currentColor. */
 const brand = (icon: SimpleIcon) =>
@@ -25,9 +25,11 @@ export const skills: Skill[] = [
   { label: "IoT", name: "IoT", orbit: 1, color: "#34d399", icon: generic(Cpu), description: "Exploring connected devices that sense, learn, and respond." },
   { label: "Game", name: "Game Development", orbit: 1, color: "#fbbf24", icon: generic(Gamepad2), description: "Built a game from scratch, from mechanics to polish." },
   { label: "CBL", name: "Challenge Based Learning", orbit: 1, color: "#f472b6", icon: generic(Lightbulb), description: "Start from a real problem, then ideate, prototype, and iterate with a team." },
-  // Web & Tools (outer orbit)
+  // Beyond iOS (outer orbit)
+  { label: "Flutter", name: "Flutter", orbit: 2, color: "#54c5f8", icon: brand(siFlutter), description: "Cross-platform mobile apps from a single codebase." },
   { label: "Web", name: "Web Development", orbit: 2, color: hex(siHtml5), icon: brand(siHtml5), description: "End-to-end web and app projects since college." },
   { label: "React", name: "React", orbit: 2, color: hex(siReact), icon: brand(siReact), description: "Component-based web UI, like this portfolio." },
+  { label: "PHP", name: "PHP", orbit: 2, color: hex(siPhp), icon: brand(siPhp), description: "Server-side web development and backends." },
   { label: "TypeScript", name: "TypeScript", orbit: 2, color: hex(siTypescript), icon: brand(siTypescript), description: "Typed JavaScript for safer, cleaner code." },
   { label: "Git", name: "Git", orbit: 2, color: hex(siGit), icon: brand(siGit), description: "Version control and team collaboration." },
 ];
