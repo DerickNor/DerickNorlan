@@ -6,20 +6,15 @@ export interface Project {
   image?: string;
 }
 
-/** Procedural surface painted on a skill planet. */
-export type PlanetSurface = "bands" | "grid" | "facets" | "neural" | "continents" | "globe" | "pixel" | "lava" | "craters" | "circuit";
-/** Decoration drawn around a skill planet. */
-export type PlanetExtra = "ring" | "moon" | "atom" | "satellites" | "pulse";
-
 export interface Skill {
-  /** short label shown next to the planet */
+  /** short label shown next to the logo */
   label: string;
   name: string;
   description: string;
   /** orbit index: 0 = iOS Core, 1 = Exploring, 2 = Web & Tools */
   orbit: 0 | 1 | 2;
-  /** planet color */
+  /** brand or accent color */
   color: string;
-  /** planet look */
-  planet: { surface: PlanetSurface; extra?: PlanetExtra };
+  /** SVG markup of the logo or icon, drawn with currentColor */
+  icon: string;
 }

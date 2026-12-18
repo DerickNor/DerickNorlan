@@ -1,16 +1,12 @@
 import { useEffect, useRef } from "react";
 import type { Skill } from "@/types";
-import { createPlanetTexture, TEX_H, TEX_P } from "./planetTextures";
 
 /**
  * Skills as a solar system (Canvas 2D, no WebGL needed).
  *
  * - a glowing "iOS" sun with tilted orbits for a 3D feel
- * - every planet has its own spinning surface (gas bands, UI grid, neural net,
- *   pixel terrain, lava, craters, ...) lit from the sun with a day/night side
- * - extras per planet: striped rings, a moon, atom orbits, satellites with
- *   signal pulses, a synapse aura
- * - planets in front are larger; planets behind are dimmer and pass behind the sun
+ * - each skill orbits as a glass badge carrying its logo, tinted with its color
+ * - badges in front are larger; badges behind are dimmer and pass behind the sun
  * - light trails, twinkling stars, comets
  * - hovering a planet slows the system down and highlights it; the mouse also tilts the orbits
  */
@@ -25,11 +21,11 @@ interface Props {
 
 const ORBIT_RADIUS = [0.2, 0.32, 0.45]; // fraction of the canvas width
 const ORBIT_SPEED = [0.32, 0.2, 0.13]; // radians per second
-const PLANET_RADIUS = [16, 15, 14];
+const BADGE_RADIUS = [19, 18, 17];
 
 type RGB = [number, number, number];
 const hexToRgb = (hex: string): RGB => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as RGB;
-const mix = (c: RGB, to: RGB, t: number) => `rgb(${c.map((v, i) => Math.round(v + (to[i] - v) * t)).join(",")})`;
+const mixRgb = (c: RGB, to: RGB, t: number): RGB => c.map((v, i) => Math.round(v + (to[i] - v) * t)) as RGB;
 const rgba = (c: RGB, a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
 type Star = { x: number; y: number; r: number; phase: number; speed: number };
@@ -61,13 +57,24 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
     let timeScale = 1;
     let clock = 0; // orbital time (slows down on hover)
 
-    // per-skill colors and surface textures, precomputed
-    let colors: { base: RGB; light: string }[] = [];
-    let textures: HTMLCanvasElement[] = [];
+    // per-skill colors and logo images, precomputed
+    let colors: { base: RGB; logo: RGB }[] = [];
+    let logos: HTMLImageElement[] = [];
     const prepareColors = () => {
       const list = props.current.skills;
-      colors = list.map((s) => ({ base: hexToRgb(s.color), light: mix(hexToRgb(s.color), [255, 255, 255], 0.6) }));
-      textures = list.map((s, i) => createPlanetTexture(s.planet.surface, s.color, i * 97 + 13));
+      colors = list.map((s) => {
+        const base = hexToRgb(s.color);
+        // lift very dark brand colors so the logo stays readable on the dark badge
+        const lum = (0.2126 * base[0] + 0.7152 * base[1] + 0.0722 * base[2]) / 255;
+        return { base, logo: lum < 0.45 ? mixRgb(base, [255, 255, 255], 0.35) : base };
+      });
+      logos = list.map((s, i) => {
+        const img = new Image();
+        const [r, g, b] = colors[i].logo;
+        const svg = s.icon.replace(/currentColor/g, `rgb(${r},${g},${b})`);
+        img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        return img;
+      });
     };
 
     const resize = () => {
@@ -136,236 +143,83 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
     wrap.addEventListener("pointerdown", onDown);
 
     // ---------- drawing helpers ----------
-    /** Circle outline, or a stepped "pixel" circle for the 8-bit planet. */
-    const planetPath = (x: number, y: number, r: number, pixel: boolean) => {
-      ctx.beginPath();
-      if (!pixel) {
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        return;
-      }
-      const step = Math.max(2, r / 4.5);
-      for (let gy = -r; gy < r; gy += step) {
-        for (let gx = -r; gx < r; gx += step) {
-          const cx2 = gx + step / 2, cy2 = gy + step / 2;
-          if (cx2 * cx2 + cy2 * cy2 <= r * r) ctx.rect(x + gx, y + gy, step + 0.5, step + 0.5);
-        }
-      }
-    };
-
-    /** Striped ring, drawn as its back half or front half. */
-    const drawRing = (p: Placed, c: RGB, front: boolean, alpha: number) => {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(-0.38);
-      for (let k = 0; k < 4; k++) {
-        const rx = p.r * (1.5 + k * 0.17);
-        ctx.strokeStyle = rgba(k % 2 ? c : ([235, 240, 255] as RGB), (0.35 + 0.15 * k) * alpha * (front ? 1 : 0.6));
-        ctx.lineWidth = k === 1 ? 2.4 : 1.2;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, rx, rx * 0.3, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.restore();
-    };
-
-    /** Atom orbits with electrons (React). */
-    const drawAtom = (p: Placed, c: RGB, t: number, front: boolean, alpha: number) => {
-      for (let k = 0; k < 3; k++) {
-        const rot = (k * Math.PI) / 3 + t * 0.25;
-        const rx = p.r * 1.95, ry = p.r * 0.55;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(rot);
-        ctx.strokeStyle = rgba(c, 0.55 * alpha);
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, rx, ry, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
-        ctx.stroke();
-        const th = t * 2.6 + k * 2.1;
-        const inFront = Math.sin(th) > 0;
-        if (inFront === front) {
-          ctx.fillStyle = "#ffffff";
-          ctx.shadowColor = rgba(c, 1);
-          ctx.shadowBlur = 8 * dpr;
-          ctx.beginPath();
-          ctx.arc(Math.cos(th) * rx, Math.sin(th) * ry, 2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        }
-        ctx.restore();
-      }
-    };
-
-    /** Two satellites with solar panels (IoT). */
-    const drawSatellites = (p: Placed, t: number, front: boolean, alpha: number) => {
-      for (let k = 0; k < 2; k++) {
-        const th = t * 1.1 + k * Math.PI;
-        if (Math.sin(th) > 0 !== front) continue;
-        const sx = p.x + Math.cos(th) * p.r * 2.1;
-        const sy = p.y + Math.sin(th) * p.r * 0.75;
-        ctx.save();
-        ctx.translate(sx, sy);
-        ctx.rotate(th + Math.PI / 2);
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = "#e7e9f0";
-        ctx.fillRect(-1.5, -1.5, 3, 3);
-        ctx.fillStyle = "#6aa7ff";
-        ctx.fillRect(-7, -1, 5, 2);
-        ctx.fillRect(2, -1, 5, 2);
-        ctx.restore();
-      }
-    };
-
-    const drawPlanet = (p: Placed, cx: number, cy: number, isActive: boolean, t: number) => {
+    const drawBadge = (p: Placed, cx: number, cy: number, isActive: boolean, t: number) => {
       const skill = props.current.skills[p.i];
-      const { surface, extra } = skill.planet;
       const c = colors[p.i].base;
       const r = p.r;
-      const pixel = surface === "pixel";
-      const depthAlpha = 0.6 + 0.4 * ((p.z + 1) / 2);
-      // direction toward the sun (light source)
+      const depth = (p.z + 1) / 2;
+      const alpha = 0.55 + 0.45 * depth;
+      // light comes from the sun
       const ll = Math.hypot(cx - p.x, cy - p.y) || 1;
       const lx = (cx - p.x) / ll, ly = (cy - p.y) / ll;
 
-      // --- behind the planet ---
-      if (extra === "pulse") {
-        const k = 0.5 + 0.5 * Math.sin(t * 3);
-        const aura = ctx.createRadialGradient(p.x, p.y, r * 0.8, p.x, p.y, r * (2 + k * 0.4));
-        aura.addColorStop(0, rgba(c, 0.45 * depthAlpha));
-        aura.addColorStop(1, rgba(c, 0));
-        ctx.fillStyle = aura;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (extra === "ring") drawRing(p, c, false, depthAlpha);
-      if (extra === "atom") drawAtom(p, c, t, false, depthAlpha);
-      if (extra === "satellites") drawSatellites(p, t, false, depthAlpha);
-
-      // glow for the active planet
-      if (isActive) {
-        ctx.save();
-        ctx.shadowColor = rgba(c, 0.95);
-        ctx.shadowBlur = 26 * dpr;
-        ctx.fillStyle = rgba(c, 1);
-        planetPath(p.x, p.y, r, pixel);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // --- spinning surface, clipped to the planet ---
       ctx.save();
-      ctx.globalAlpha = depthAlpha;
-      planetPath(p.x, p.y, r, pixel);
-      ctx.clip();
-      const spin = 7 + ((p.i * 5) % 9); // texture pixels per second
-      const u = (((reduce ? 0 : t) * spin) % TEX_P + TEX_P) % TEX_P;
-      ctx.imageSmoothingEnabled = !pixel;
-      ctx.drawImage(textures[p.i], u, 0, TEX_P / 2, TEX_H, p.x - r, p.y - r, r * 2, r * 2);
-      ctx.imageSmoothingEnabled = true;
+      ctx.globalAlpha = alpha;
 
-      // AI: synapses flashing across the surface
-      if (extra === "pulse" && !reduce) {
-        const tick = Math.floor(t * 5);
-        for (let k = 0; k < 4; k++) {
-          const h = Math.sin(tick * 12.9898 + k * 78.233) * 43758.5453;
-          const a = (h - Math.floor(h)) * Math.PI * 2;
-          const d = (Math.abs(Math.sin(h)) * 0.8) * r;
-          ctx.fillStyle = "rgba(255,255,255,0.95)";
-          ctx.shadowColor = "rgba(255,255,255,1)";
-          ctx.shadowBlur = 6 * dpr;
-          ctx.beginPath();
-          ctx.arc(p.x + Math.cos(a) * d, p.y + Math.sin(a) * d, 1.3, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        }
+      // soft colored halo
+      const halo = ctx.createRadialGradient(p.x, p.y, r * 0.6, p.x, p.y, r * (isActive ? 2.6 : 1.9));
+      halo.addColorStop(0, rgba(c, isActive ? 0.45 : 0.22));
+      halo.addColorStop(1, rgba(c, 0));
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r * (isActive ? 2.6 : 1.9), 0, Math.PI * 2);
+      ctx.fill();
+
+      // glass disc, slightly brighter on the side facing the sun
+      const disc = ctx.createRadialGradient(p.x + lx * r * 0.5, p.y + ly * r * 0.5, r * 0.1, p.x, p.y, r);
+      disc.addColorStop(0, "rgba(40,34,70,0.95)");
+      disc.addColorStop(1, "rgba(14,12,26,0.95)");
+      ctx.fillStyle = disc;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fill();
+      const tint = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+      tint.addColorStop(0, rgba(c, 0.16));
+      tint.addColorStop(1, rgba(c, 0.04));
+      ctx.fillStyle = tint;
+      ctx.fill();
+
+      // rim: colored, brighter toward the sun
+      const rim = ctx.createLinearGradient(p.x + lx * r, p.y + ly * r, p.x - lx * r, p.y - ly * r);
+      rim.addColorStop(0, rgba(c, 0.95));
+      rim.addColorStop(1, rgba(c, 0.25));
+      ctx.strokeStyle = rim;
+      ctx.lineWidth = isActive ? 1.8 : 1.3;
+      ctx.stroke();
+
+      // glass reflection along the top edge
+      ctx.strokeStyle = "rgba(255,255,255,0.28)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r - 2.5, Math.PI * 1.15, Math.PI * 1.75);
+      ctx.stroke();
+
+      // logo
+      const img = logos[p.i];
+      if (img.complete && img.naturalWidth) {
+        const size = r * 1.12;
+        ctx.drawImage(img, p.x - size / 2, p.y - size / 2, size, size);
       }
-
-      // sphere shading: day/night terminator, limb darkening, specular highlight
-      const term = ctx.createRadialGradient(p.x + lx * r * 0.7, p.y + ly * r * 0.7, r * 0.2, p.x + lx * r * 0.4, p.y + ly * r * 0.4, r * 1.75);
-      term.addColorStop(0, "rgba(5,3,15,0)");
-      term.addColorStop(0.55, "rgba(5,3,15,0.1)");
-      term.addColorStop(1, "rgba(5,3,15,0.88)");
-      ctx.fillStyle = term;
-      ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
-      const limb = ctx.createRadialGradient(p.x, p.y, r * 0.6, p.x, p.y, r);
-      limb.addColorStop(0, "rgba(0,0,0,0)");
-      limb.addColorStop(1, "rgba(0,0,0,0.35)");
-      ctx.fillStyle = limb;
-      ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
-      const spec = ctx.createRadialGradient(p.x + lx * r * 0.45, p.y + ly * r * 0.45, 0, p.x + lx * r * 0.45, p.y + ly * r * 0.45, r * 0.75);
-      spec.addColorStop(0, "rgba(255,255,255,0.32)");
-      spec.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = spec;
-      ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
       ctx.restore();
-
-      // atmosphere rim (lit side brighter)
-      if (!pixel) {
-        const rim = ctx.createLinearGradient(p.x + lx * r, p.y + ly * r, p.x - lx * r, p.y - ly * r);
-        rim.addColorStop(0, rgba(c, 0.9 * depthAlpha));
-        rim.addColorStop(1, rgba(c, 0.1 * depthAlpha));
-        ctx.strokeStyle = rim;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r + 0.8, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      // --- in front of the planet ---
-      if (extra === "ring") drawRing(p, c, true, depthAlpha);
-      if (extra === "atom") drawAtom(p, c, t, true, depthAlpha);
-      if (extra === "satellites") {
-        drawSatellites(p, t, true, depthAlpha);
-        // signal pulses
-        if (!reduce) {
-          for (let k = 0; k < 2; k++) {
-            const ph = ((t * 0.7 + k * 0.5) % 1);
-            ctx.strokeStyle = rgba(c, (1 - ph) * 0.5 * depthAlpha);
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, r * (1.2 + ph * 1.8), -Math.PI * 0.85, -Math.PI * 0.15);
-            ctx.stroke();
-          }
-        }
-      }
-      if (extra === "moon") {
-        const ma = t * 1.6;
-        const mz = Math.sin(ma);
-        const mx = p.x + Math.cos(ma) * r * 2;
-        const my = p.y + mz * r * 0.7;
-        const mr = Math.max(2.5, r * 0.24);
-        const mg = ctx.createRadialGradient(mx + lx * mr * 0.5, my + ly * mr * 0.5, 0, mx, my, mr);
-        mg.addColorStop(0, "#f4f2ff");
-        mg.addColorStop(1, "#6b6688");
-        ctx.globalAlpha = mz < 0 ? 0.55 : 1; // dimmer while passing behind
-        ctx.fillStyle = mg;
-        ctx.beginPath();
-        ctx.arc(mx, my, mr, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      }
 
       // selection marker: rotating dashed ring
       if (isActive) {
-        const markR = r * (extra === "ring" || extra === "atom" || extra === "satellites" ? 2.25 : 1) + 8;
         ctx.strokeStyle = rgba(c, 0.9);
         ctx.lineWidth = 1.2;
         ctx.setLineDash([4, 5]);
         ctx.lineDashOffset = -t * 14;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, markR, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, r + 7, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
       }
 
       // label (flips to the left near the right edge)
-      ctx.globalAlpha = isActive ? 1 : 0.35 + 0.5 * ((p.z + 1) / 2);
+      ctx.globalAlpha = isActive ? 1 : 0.35 + 0.5 * depth;
       ctx.fillStyle = isActive ? "#ffffff" : "#d9d6e8";
       ctx.font = `${isActive ? 600 : 500} ${W < 520 ? 11 : 12}px Inter, ui-sans-serif, system-ui, sans-serif`;
       ctx.textBaseline = "middle";
-      const wide = extra === "ring" || extra === "atom" || extra === "satellites" || extra === "moon";
-      const gap = r * (wide ? 2.2 : 1) + (isActive ? 12 : 8);
+      const gap = r + (isActive ? 13 : 8);
       const textW = ctx.measureText(skill.label).width;
       const tx = p.x + gap + textW > W - 4 ? p.x - gap - textW : p.x + gap;
       ctx.fillText(skill.label, tx, p.y);
@@ -474,7 +328,7 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
         const angle = (k / counts[s.orbit]) * Math.PI * 2 + s.orbit * 0.9 + clock * ORBIT_SPEED[s.orbit];
         const z = Math.sin(angle);
         const rx = radii[s.orbit];
-        const size = PLANET_RADIUS[s.orbit] * (0.78 + 0.32 * ((z + 1) / 2)) * (i === activeIdx ? 1.3 : 1);
+        const size = BADGE_RADIUS[s.orbit] * (0.78 + 0.32 * ((z + 1) / 2)) * (i === activeIdx ? 1.3 : 1);
         return { i, x: cx + Math.cos(angle) * rx, y: cy + Math.sin(angle) * rx * tilt, r: size, z, angle };
       });
       const activeOrbit = list[activeIdx]?.orbit;
@@ -508,10 +362,10 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
 
       const behind = placed.filter((p) => p.z < 0).sort((a, b) => a.z - b.z);
       const front = placed.filter((p) => p.z >= 0).sort((a, b) => a.z - b.z);
-      for (const p of behind) drawPlanet(p, cx, cy, p.i === activeIdx, t);
+      for (const p of behind) drawBadge(p, cx, cy, p.i === activeIdx, t);
       drawSun(cx, cy, sunR, t);
       drawOrbits(0, Math.PI);
-      for (const p of front) drawPlanet(p, cx, cy, p.i === activeIdx, t);
+      for (const p of front) drawBadge(p, cx, cy, p.i === activeIdx, t);
     };
 
     const start = () => {

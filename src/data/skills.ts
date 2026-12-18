@@ -1,22 +1,33 @@
+import { siGit, siHtml5, siReact, siSwift, siTypescript, siXcode, type SimpleIcon } from "simple-icons";
+import { AppWindow, Brain, Cpu, Gamepad2, Layers, Lightbulb } from "lucide-static";
 import type { Skill } from "@/types";
 
 /** Orbit names, from the inner orbit to the outer one. */
 export const ORBITS = ["iOS Core", "Exploring", "Web & Tools"] as const;
 
+/** Brand logo from Simple Icons (CC0), as SVG drawn with currentColor. */
+const brand = (icon: SimpleIcon) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="currentColor"><path d="${icon.path}"/></svg>`;
+
+/** Generic Lucide icon (ISC), for skills without an official logo. Scaled up so it stays sharp on canvas. */
+const generic = (svg: string) => svg.replace('width="24"', 'width="96"').replace('height="24"', 'height="96"');
+
+const hex = (icon: SimpleIcon) => `#${icon.hex}`;
+
 export const skills: Skill[] = [
   // iOS Core (inner orbit)
-  { label: "Swift", name: "Swift", planet: { surface: "bands", extra: "moon" }, orbit: 0, color: "#ff7a59", description: "Main language for building native iOS apps." },
-  { label: "SwiftUI", name: "SwiftUI", planet: { surface: "bands", extra: "ring" }, orbit: 0, color: "#5ac8fa", description: "Declarative UI for modern, responsive Apple-platform interfaces." },
-  { label: "UIKit", name: "UIKit", planet: { surface: "grid" }, orbit: 0, color: "#8b74ff", description: "Fine-grained control over views and app lifecycle." },
-  { label: "Xcode", name: "Xcode", planet: { surface: "facets" }, orbit: 0, color: "#4f8cff", description: "Building, debugging, and shipping iOS apps." },
+  { label: "Swift", name: "Swift", orbit: 0, color: hex(siSwift), icon: brand(siSwift), description: "Main language for building native iOS apps." },
+  { label: "SwiftUI", name: "SwiftUI", orbit: 0, color: "#5ac8fa", icon: generic(Layers), description: "Declarative UI for modern, responsive Apple-platform interfaces." },
+  { label: "UIKit", name: "UIKit", orbit: 0, color: "#8b74ff", icon: generic(AppWindow), description: "Fine-grained control over views and app lifecycle." },
+  { label: "Xcode", name: "Xcode", orbit: 0, color: hex(siXcode), icon: brand(siXcode), description: "Building, debugging, and shipping iOS apps." },
   // Exploring (middle orbit)
-  { label: "AI", name: "AI Integration", planet: { surface: "neural", extra: "pulse" }, orbit: 1, color: "#c084fc", description: "Making apps feel intelligent and responsive." },
-  { label: "IoT", name: "IoT", planet: { surface: "continents", extra: "satellites" }, orbit: 1, color: "#34d399", description: "Exploring connected devices that sense, learn, and respond." },
-  { label: "Game", name: "Game Development", planet: { surface: "pixel" }, orbit: 1, color: "#fbbf24", description: "Built a game from scratch, from mechanics to polish." },
-  { label: "CBL", name: "Challenge Based Learning", planet: { surface: "lava" }, orbit: 1, color: "#f472b6", description: "Start from a real problem, then ideate, prototype, and iterate with a team." },
+  { label: "AI", name: "AI Integration", orbit: 1, color: "#c084fc", icon: generic(Brain), description: "Making apps feel intelligent and responsive." },
+  { label: "IoT", name: "IoT", orbit: 1, color: "#34d399", icon: generic(Cpu), description: "Exploring connected devices that sense, learn, and respond." },
+  { label: "Game", name: "Game Development", orbit: 1, color: "#fbbf24", icon: generic(Gamepad2), description: "Built a game from scratch, from mechanics to polish." },
+  { label: "CBL", name: "Challenge Based Learning", orbit: 1, color: "#f472b6", icon: generic(Lightbulb), description: "Start from a real problem, then ideate, prototype, and iterate with a team." },
   // Web & Tools (outer orbit)
-  { label: "Web", name: "Web Development", planet: { surface: "globe" }, orbit: 2, color: "#60a5fa", description: "End-to-end web and app projects since college." },
-  { label: "React", name: "React", planet: { surface: "bands", extra: "atom" }, orbit: 2, color: "#61dafb", description: "Component-based web UI, like this portfolio." },
-  { label: "TypeScript", name: "TypeScript", planet: { surface: "craters" }, orbit: 2, color: "#3b82f6", description: "Typed JavaScript for safer, cleaner code." },
-  { label: "Git", name: "Git", planet: { surface: "circuit" }, orbit: 2, color: "#f97355", description: "Version control and team collaboration." },
+  { label: "Web", name: "Web Development", orbit: 2, color: hex(siHtml5), icon: brand(siHtml5), description: "End-to-end web and app projects since college." },
+  { label: "React", name: "React", orbit: 2, color: hex(siReact), icon: brand(siReact), description: "Component-based web UI, like this portfolio." },
+  { label: "TypeScript", name: "TypeScript", orbit: 2, color: hex(siTypescript), icon: brand(siTypescript), description: "Typed JavaScript for safer, cleaner code." },
+  { label: "Git", name: "Git", orbit: 2, color: hex(siGit), icon: brand(siGit), description: "Version control and team collaboration." },
 ];
