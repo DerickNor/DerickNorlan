@@ -1,5 +1,5 @@
 import { siFlutter, siGit, siHtml5, siPhp, siReact, siSwift, siTypescript, siXcode, type SimpleIcon } from "simple-icons";
-import { AppWindow, Brain, Cpu, Gamepad2, Layers, Lightbulb } from "lucide-static";
+import { AppWindow, Brain, Cpu, Gamepad2, Layers } from "lucide-static";
 import type { Skill } from "@/types";
 
 /** Orbit names, from the inner orbit to the outer one. */
@@ -24,7 +24,6 @@ export const skills: Skill[] = [
   { label: "AI", name: "AI Integration", orbit: 1, color: "#c084fc", icon: generic(Brain), description: "Making apps feel intelligent and responsive." },
   { label: "IoT", name: "IoT", orbit: 1, color: "#34d399", icon: generic(Cpu), description: "Exploring connected devices that sense, learn, and respond." },
   { label: "Game", name: "Game Development", orbit: 1, color: "#fbbf24", icon: generic(Gamepad2), description: "Built a game from scratch, from mechanics to polish." },
-  { label: "CBL", name: "Challenge Based Learning", orbit: 1, color: "#f472b6", icon: generic(Lightbulb), description: "Start from a real problem, then ideate, prototype, and iterate with a team." },
   // Beyond iOS (outer orbit)
   { label: "Flutter", name: "Flutter", orbit: 2, color: "#54c5f8", icon: brand(siFlutter), description: "Cross-platform mobile apps from a single codebase." },
   { label: "Web", name: "Web Development", orbit: 2, color: hex(siHtml5), icon: brand(siHtml5), description: "End-to-end web and app projects since college." },
