@@ -10,7 +10,7 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="top">
         <Hero />
         <About />
         <Skills />
