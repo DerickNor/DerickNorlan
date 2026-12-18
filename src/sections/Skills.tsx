@@ -48,7 +48,7 @@ export default function Skills() {
             {ORBITS.map((orbit, o) => (
               <div key={orbit}>
                 <p className="mb-2 text-xs uppercase tracking-[0.2em] text-muted">
-                  Orbit {o + 1} · {orbit}
+                  {orbit}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {skills.map((s, i) =>
