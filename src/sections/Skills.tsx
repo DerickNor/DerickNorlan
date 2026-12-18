@@ -52,7 +52,7 @@ export default function Skills() {
   );
 }
 
-/** Versi 2D keyboard — dipakai kalau WebGL tidak tersedia. */
+/** 2D keyboard, used when WebGL is unavailable. */
 function KeyGrid({ selected, onSelect }: { selected: number; onSelect: (i: number) => void }) {
   return (
     <div className="grid h-full grid-cols-4 content-center gap-3 rounded-3xl border border-white/10 bg-white/[0.02] p-6">

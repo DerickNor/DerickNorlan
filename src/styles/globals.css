@@ -22,7 +22,7 @@ body {
 /* ---------- Hero ---------- */
 
 
-/* Cahaya ungu lembut di belakang foto */
+/* Soft purple glow behind the hero visual */
 .hero-glow {
   background:
     radial-gradient(circle at 50% 40%, rgb(124 92 255 / 0.35), transparent 55%),
@@ -30,7 +30,7 @@ body {
   filter: blur(40px);
 }
 
-/* Teks raksasa hanya garis tepi */
+/* Giant text drawn as an outline only */
 .text-outline {
   color: transparent;
   -webkit-text-stroke: 1px rgb(255 255 255 / 0.08);

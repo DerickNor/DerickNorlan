@@ -14,8 +14,8 @@ class ErrorBoundary extends Component<{ fallback: ReactNode; children: ReactNode
 const webgl = typeof window !== "undefined" && hasWebGL();
 
 /**
- * Pembungkus scene 3D: kalau WebGL tidak tersedia atau scene error,
- * tampilkan fallback — sisa website tetap jalan normal.
+ * Wraps a 3D scene: if WebGL is unavailable or the scene throws,
+ * render the fallback so the rest of the site keeps working.
  */
 export default function Safe3D({ children, fallback = null }: { children: ReactNode; fallback?: ReactNode }) {
   if (!webgl) return <>{fallback}</>;

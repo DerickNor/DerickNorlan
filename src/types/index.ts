@@ -7,7 +7,7 @@ export interface Project {
 }
 
 export interface Skill {
-  /** teks pendek di atas tombol keyboard */
+  /** short label printed on the keyboard key */
   label: string;
   name: string;
   description: string;

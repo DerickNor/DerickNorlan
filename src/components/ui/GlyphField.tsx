@@ -1,13 +1,13 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Lapangan karakter interaktif (Canvas 2D — tidak butuh WebGL).
+ * Interactive glyph field (Canvas 2D, no WebGL needed).
  *
- * - karakter berganti & berdenyut, tepi memudar (vignette)
- * - "hujan" cahaya yang turun per kolom
- * - lensa mouse: karakter di dekat kursor membesar, menyala & terdorong keluar
- * - sesekali karakter "melompat" keluar dari layar ke arah penonton
- * - beberapa kata ter-decode bersamaan di tempat berbeda (SWIFTUI, UIKIT, …)
+ * - glyphs scramble and pulse, with faded edges (vignette)
+ * - light trails fall down random columns
+ * - mouse lens: glyphs near the cursor grow, brighten, and push outward
+ * - now and then a glyph flies out of the screen toward the viewer
+ * - several words decode at once in different spots (SWIFTUI, UIKIT, ...)
  */
 
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=-_<>[]{}()!?:;/|~".split("");
@@ -18,16 +18,16 @@ const CELL_W = 15;
 const CELL_H = 30;
 const FAMILY = 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace';
 
-const LENS_R = 95; // radius lensa mouse (px)
-const LENS_SCALE = 0.55; // pembesaran maksimum di pusat lensa
-const LENS_PUSH = 9; // dorongan keluar (px)
+const LENS_R = 95; // mouse lens radius (px)
+const LENS_SCALE = 0.55; // max scale at the lens center
+const LENS_PUSH = 9; // outward push (px)
 
-const MAX_WORDS = 3; // kata yang tampil bersamaan
-const LETTER_STAGGER = 0.045; // jeda antar huruf saat decode (detik)
-const DECODE_DELAY = 0.25; // fase acak sebelum huruf pertama muncul
-const WORD_HOLD = 1.7; // lama kata terbaca
+const MAX_WORDS = 3; // words shown at the same time
+const LETTER_STAGGER = 0.045; // delay between letters while decoding (s)
+const DECODE_DELAY = 0.25; // scramble phase before the first letter resolves
+const WORD_HOLD = 1.7; // how long a word stays readable
 
-// Palet: ungu gelap → ungu terang → hampir putih (untuk sorotan)
+// Palette: dark purple → bright purple → near white (highlights)
 const MAX_B = 1.75;
 const STOPS: [number, [number, number, number]][] = [
   [0, [38, 31, 72]],
@@ -68,7 +68,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
     const ctx = canvas.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // ---------- state grid ----------
+    // ---------- grid state ----------
     let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, n = 0, ox = 0, oy = 0;
     let chars = new Uint8Array(0);
     let bright = new Float32Array(0);
@@ -76,8 +76,8 @@ export default function GlyphField({ className = "" }: { className?: string }) {
     let flash = new Float32Array(0);
     let dropBoost = new Float32Array(0);
     let vig = new Float32Array(0);
-    let lockWord = new Int16Array(0); // id kata yang memakai sel ini (-1 = bebas)
-    let lockLetter = new Int16Array(0); // index huruf dalam kata
+    let lockWord = new Int16Array(0); // id of the word using this cell (-1 = free)
+    let lockLetter = new Int16Array(0); // letter index within the word
 
     const particles: Particle[] = [];
     const drops: Drop[] = [];
@@ -125,8 +125,8 @@ export default function GlyphField({ className = "" }: { className?: string }) {
       words.clear();
     };
 
-    // ---------- kata ----------
-    /** Cari tempat yang cukup terlihat (tidak di tepi pudar) & tidak berdekatan dengan kata lain. */
+    // ---------- words ----------
+    /** Find a visible spot (away from the faded edges) that does not crowd another word. */
     const placeWord = (len: number) => {
       const marginC = Math.max(2, Math.floor(cols * 0.16));
       const marginR = Math.max(1, Math.floor(rows * 0.18));
@@ -173,7 +173,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
       words.delete(w.id);
     };
 
-    // ---------- partikel "keluar dari layar" ----------
+    // ---------- "out of the screen" particles ----------
     const spawnParticle = (i: number) => {
       const x = cellX(i), y = cellY(i);
       particles.push({
@@ -190,7 +190,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
       chars[i] = randChar();
     };
 
-    // ---------- input (hover saja) ----------
+    // ---------- input (hover only) ----------
     const onMove = (e: PointerEvent) => {
       const r = wrap.getBoundingClientRect();
       pointer.x = e.clientX - r.left;
@@ -225,7 +225,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
         glow = new Int32Array(n);
       }
 
-      // ganti karakter & target kecerahan secara acak
+      // randomly swap glyphs and brightness targets
       const scramble = n * (reduce ? 0.04 : 0.7) * dt;
       for (let k = 0; k < scramble; k++) {
         const i = (Math.random() * n) | 0;
@@ -240,7 +240,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
         flash[i] *= decay;
       }
 
-      // hujan cahaya
+      // falling light trails
       dropBoost.fill(0);
       if (!reduce) {
         while (drops.length < Math.max(2, Math.round(cols / 12))) {
@@ -261,7 +261,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
         }
       }
 
-      // kata-kata: beberapa sekaligus, muncul bergantian
+      // words: several at once, staggered
       for (const w of words.values()) {
         if (t - w.start > DECODE_DELAY + w.letters.length * LETTER_STAGGER + WORD_HOLD) releaseWord(w);
       }
@@ -270,7 +270,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
         nextWordAt = t + 0.45 + Math.random() * 0.5;
       }
 
-      // karakter melompat keluar layar secara berkala
+      // periodically launch a glyph out of the screen
       if (!reduce && t > nextPopAt) {
         nextPopAt = t + 0.5 + Math.random() * 0.9;
         for (let tries = 0; tries < 20; tries++) {
@@ -282,7 +282,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
         }
       }
 
-      // lensa & kemiringan 3D mengikuti mouse
+      // lens and 3D tilt follow the mouse
       pointer.inf += ((pointer.active ? 1 : 0) - pointer.inf) * Math.min(1, dt * 6);
       if (!reduce) {
         const tx = pointer.active ? (pointer.x / W - 0.5) * 12 : 0;
@@ -292,7 +292,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
         canvas.style.transform = `perspective(900px) rotateX(${tilt.y.toFixed(2)}deg) rotateY(${tilt.x.toFixed(2)}deg)`;
       }
 
-      // ---------- hitung tampilan tiap sel ----------
+      // ---------- compute each cell ----------
       const lensR2 = LENS_R * LENS_R;
       let glowCount = 0;
       for (let i = 0; i < n; i++) {
@@ -305,7 +305,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
         let s = 1, dx = 0, dy = 0;
         let ch = CHARS[chars[i]];
 
-        // spotlight: redupkan sekitar kata supaya terbaca jelas
+        // spotlight: dim the cells around a word so it reads clearly
         if (words.size && lockWord[i] < 0) {
           const r = (i / cols) | 0, c = i % cols;
           for (const w of words.values()) {
@@ -316,7 +316,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
           }
         }
 
-        // lensa mouse
+        // mouse lens
         if (pointer.inf > 0.01) {
           const ddx = x - pointer.x, ddy = y - pointer.y;
           const d2 = ddx * ddx + ddy * ddy;
@@ -333,7 +333,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
           }
         }
 
-        // huruf kata yang sedang ter-decode
+        // letters of a word being decoded
         const wid = lockWord[i];
         if (wid >= 0) {
           const w = words.get(wid);
@@ -367,7 +367,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      // pass 1: sel biasa
+      // pass 1: regular cells
       ctx.shadowBlur = 0;
       for (let i = 0; i < n; i++) {
         const b = drawB[i];
@@ -378,7 +378,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
         ctx.fillText(drawCh[i], 0, 0);
       }
 
-      // pass 2: sel paling terang dengan glow (shadowBlur mahal → hanya sedikit sel)
+      // pass 2: brightest cells with glow (shadowBlur is costly, so only a few)
       ctx.shadowColor = "rgba(150,125,255,0.9)";
       for (let g = 0; g < glowCount; g++) {
         const i = glow[g];
@@ -389,7 +389,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
         ctx.fillText(drawCh[i], 0, 0);
       }
 
-      // pass 3: partikel membesar seolah mendekat ke penonton
+      // pass 3: particles grow as if approaching the viewer
       ctx.shadowBlur = 14 * dpr;
       for (let p = particles.length - 1; p >= 0; p--) {
         const q = particles[p];
