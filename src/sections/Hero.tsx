@@ -37,7 +37,7 @@ export default function Hero() {
       <div className="relative mx-auto grid min-h-screen max-w-6xl items-center gap-6 px-6 pt-24 md:grid-cols-2">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
           <p className="mb-3 text-sm uppercase tracking-[0.2em] text-muted">Hello, I'm</p>
-          <h1 className="text-5xl font-bold tracking-tight md:text-7xl">YourName</h1>
+          <h1 className="text-5xl font-bold tracking-tight md:text-7xl">Derick Norlan</h1>
           <p className="mt-6 max-w-md text-lg text-muted">
             iOS developer building apps that feel intelligent, and exploring where mobile, AI, and IoT meet.
           </p>
