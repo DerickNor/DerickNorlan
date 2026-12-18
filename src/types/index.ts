@@ -1,9 +1,19 @@
 export interface Project {
   title: string;
-  description: string;
-  tags: string[];
-  link?: string;
+  /** one-line pitch */
+  tagline: string;
+  /** accent color for the card and phone mockup */
+  accent: string;
+  /** SVG markup shown on the placeholder phone screen when there is no screenshot */
+  icon: string;
+  /** portrait screenshot in public/images, e.g. "/images/my-app.png" */
   image?: string;
+  /** optional case-study details; empty ones are hidden */
+  problem?: string;
+  role?: string;
+  outcome?: string;
+  stack?: string[];
+  links?: { label: string; href: string }[];
 }
 
 export interface Skill {

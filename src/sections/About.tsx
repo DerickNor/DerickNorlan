@@ -1,10 +1,16 @@
 import { motion } from "motion/react";
+import { GraduationCap, School, Sparkles } from "lucide-static";
 import SectionTitle from "@/components/ui/SectionTitle";
+import Icon from "@/components/ui/Icon";
 
-const highlights = [
-  { label: "Alumni", value: "Apple Developer Academy" },
-  { label: "Building with", value: "Swift · SwiftUI · UIKit" },
-  { label: "Exploring", value: "AI × IoT" },
+const timeline = [
+  { icon: School, title: "College", text: "Web and app projects outside the Apple ecosystem, built end-to-end." },
+  {
+    icon: GraduationCap,
+    title: "Apple Developer Academy",
+    text: "Swift, SwiftUI, and UIKit through Challenge Based Learning. Built a game and an AI-powered app.",
+  },
+  { icon: Sparkles, title: "Now", text: "iOS development, and exploring where mobile, AI, and IoT meet." },
 ];
 
 export default function About() {
@@ -33,21 +39,29 @@ export default function About() {
           </p>
         </motion.div>
 
-        <div className="space-y-3">
-          {highlights.map((h, i) => (
-            <motion.div
-              key={h.label}
+        {/* Journey timeline */}
+        <ol className="relative space-y-8 border-l border-white/10 pl-8">
+          {timeline.map((step, i) => (
+            <motion.li
+              key={step.title}
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4"
+              transition={{ duration: 0.5, delay: i * 0.12 }}
+              className="relative"
             >
-              <p className="text-xs uppercase tracking-[0.2em] text-accent">{h.label}</p>
-              <p className="mt-1 text-fg">{h.value}</p>
-            </motion.div>
+              <span
+                className={`absolute -left-[3.05rem] flex h-9 w-9 items-center justify-center rounded-full border bg-bg ${
+                  i === timeline.length - 1 ? "border-accent text-accent shadow-[0_0_20px_-4px_var(--color-accent)]" : "border-white/15 text-muted"
+                }`}
+              >
+                <Icon svg={step.icon} className="h-4 w-4" />
+              </span>
+              <p className="font-medium text-fg">{step.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{step.text}</p>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
