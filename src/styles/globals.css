@@ -18,3 +18,20 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
+
+/* ---------- Hero ---------- */
+
+
+/* Cahaya ungu lembut di belakang foto */
+.hero-glow {
+  background:
+    radial-gradient(circle at 50% 40%, rgb(124 92 255 / 0.35), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgb(255 92 168 / 0.12), transparent 45%);
+  filter: blur(40px);
+}
+
+/* Teks raksasa hanya garis tepi */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.08);
+}
