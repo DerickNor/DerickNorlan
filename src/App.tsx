@@ -5,10 +5,12 @@ import About from "@/sections/About";
 import Skills from "@/sections/Skills";
 import Projects from "@/sections/Projects";
 import Contact from "@/sections/Contact";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 
 export default function App() {
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <main id="top">
         <Hero />
