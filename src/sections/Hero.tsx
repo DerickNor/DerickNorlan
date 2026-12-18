@@ -6,7 +6,7 @@ import GlyphField from "@/components/ui/GlyphField";
 export default function Hero() {
   const reduce = useReducedMotion();
 
-  // Parallax: tiap layer bergerak dengan kecepatan berbeda → terasa ada kedalaman
+  // Parallax: each layer moves at a different speed to create depth
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 50, damping: 18 });
@@ -24,7 +24,7 @@ export default function Hero() {
 
   return (
     <section onMouseMove={onMouseMove} className="relative overflow-hidden">
-      {/* Teks raksasa outline di belakang semuanya */}
+      {/* Giant outlined headline behind everything */}
       <motion.p
         aria-hidden
         style={{ x: bgX }}
@@ -35,7 +35,7 @@ export default function Hero() {
 
       <div className="relative mx-auto grid min-h-screen max-w-6xl items-center gap-6 px-6 pt-24 md:grid-cols-2">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-          {/* badge status */}
+          {/* Status badge */}
           <span className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-muted backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)]" />
             Apple Developer Academy Alumni
@@ -49,11 +49,11 @@ export default function Hero() {
             href="#projects"
             className="mt-8 inline-block rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg transition hover:opacity-80"
           >
-            Lihat Project
+            View Projects
           </a>
         </motion.div>
 
-        {/* Komposisi visual: glow → lapangan karakter interaktif → label kaca di sudut diagonal */}
+        {/* Visual stack: glow → interactive glyph field → glass chips on opposite corners */}
         <div className="relative h-[520px] md:h-[680px]">
           <div className="hero-glow absolute inset-0" />
 
@@ -72,7 +72,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Transisi halus ke section berikutnya */}
+      {/* Smooth fade into the next section */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-bg" />
     </section>
   );

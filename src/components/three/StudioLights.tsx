@@ -1,8 +1,8 @@
 import { Environment, Lightformer } from "@react-three/drei";
 
 /**
- * Environment map buatan sendiri dari Lightformer — tanpa mengunduh file HDR,
- * jadi scene langsung tampil dan tidak bergantung pada CDN pihak ketiga.
+ * Environment map built in-scene from Lightformers. No HDR download, so the
+ * scene renders immediately and does not depend on a third-party CDN.
  */
 export default function StudioLights() {
   return (

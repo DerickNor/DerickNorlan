@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-/** true saat elemen terlihat di layar — dipakai untuk mem-pause render 3D yang offscreen. */
+/** True while the element is on screen; used to pause off-screen 3D rendering. */
 export function useInView<T extends Element>(rootMargin = "100px") {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);

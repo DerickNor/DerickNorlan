@@ -4,9 +4,9 @@ import { RoundedBox, Text, useCursor } from "@react-three/drei";
 import { MathUtils, type Group } from "three";
 import type { Skill } from "@/types";
 
-const KEY = 1; // ukuran 1 tombol
-const GAP = 0.12; // jarak antar tombol
-const COLS = 4; // tombol per baris
+const KEY = 1; // size of one key
+const GAP = 0.12; // gap between keys
+const COLS = 4; // keys per row
 const ACCENT = "#7c5cff";
 
 interface KeyProps {
@@ -23,7 +23,7 @@ function Key({ label, position, width = KEY, selected = false, onPress }: KeyPro
   const [down, setDown] = useState(false);
   useCursor(hovered);
 
-  // animasi naik/turun tombol yang halus
+  // smooth key lift and press
   useFrame((_, dt) => {
     if (!cap.current) return;
     const target = down ? -0.16 : selected ? -0.07 : hovered ? 0.06 : 0;
@@ -86,11 +86,11 @@ export default function Keyboard({ skills, selected, onSelect, onSpace }: Keyboa
   const tilt = useRef<Group>(null);
   const rows = Math.ceil(skills.length / COLS);
   const width = COLS * KEY + (COLS - 1) * GAP;
-  const depth = (rows + 1) * KEY + rows * GAP; // +1 baris untuk spacebar
+  const depth = (rows + 1) * KEY + rows * GAP; // +1 row for the space bar
   const startX = -width / 2 + KEY / 2;
   const startZ = -depth / 2 + KEY / 2;
 
-  // keyboard sedikit miring mengikuti mouse
+  // tilt the keyboard slightly toward the mouse
   useFrame((state, dt) => {
     if (!tilt.current) return;
     tilt.current.rotation.y = MathUtils.damp(tilt.current.rotation.y, state.pointer.x * 0.15, 3, dt);
@@ -99,7 +99,7 @@ export default function Keyboard({ skills, selected, onSelect, onSpace }: Keyboa
 
   return (
     <group ref={tilt}>
-      {/* badan keyboard */}
+      {/* keyboard body */}
       <RoundedBox args={[width + 0.5, 0.3, depth + 0.5]} radius={0.15} smoothness={4} position={[0, -0.3, 0]}>
         <meshStandardMaterial color="#0d0d10" roughness={0.6} metalness={0.4} />
       </RoundedBox>

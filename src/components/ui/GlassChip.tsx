@@ -6,7 +6,7 @@ interface Props {
   delay?: number;
 }
 
-/** Label kaca (glassmorphism) yang melayang — senada dengan objek kaca 3D. */
+/** Floating glassmorphism label. */
 export default function GlassChip({ children, className = "", delay = 0 }: Props) {
   const reduce = useReducedMotion();
 

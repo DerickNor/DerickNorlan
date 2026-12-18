@@ -1,6 +1,6 @@
 import type { Skill } from "@/types";
 
-// Urutan = urutan tombol di keyboard (4 tombol per baris)
+// Order matches the keys on the keyboard (4 keys per row)
 export const skills: Skill[] = [
   { label: "Swift", name: "Swift", description: "Main language for building native iOS apps." },
   { label: "SwiftUI", name: "SwiftUI", description: "Declarative UI for modern, responsive Apple-platform interfaces." },

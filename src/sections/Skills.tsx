@@ -17,7 +17,7 @@ export default function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-6xl px-6 py-32">
       <SectionTitle>Skills</SectionTitle>
-      <p className="-mt-6 mb-10 text-muted">Tekan tombol keyboard-nya.</p>
+      <p className="-mt-6 mb-10 text-muted">Press a key to explore.</p>
 
       <div className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
         <div ref={canvasRef} className="h-[380px] md:h-[480px]">
@@ -52,7 +52,7 @@ export default function Skills() {
   );
 }
 
-/** Versi 2D keyboard — dipakai kalau WebGL tidak tersedia. */
+/** 2D keyboard, used when WebGL is unavailable. */
 function KeyGrid({ selected, onSelect }: { selected: number; onSelect: (i: number) => void }) {
   return (
     <div className="grid h-full grid-cols-4 content-center gap-3 rounded-3xl border border-white/10 bg-white/[0.02] p-6">

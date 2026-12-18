@@ -2,14 +2,14 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
-    title: "Project Satu",
-    description: "Deskripsi singkat tentang project ini.",
+    title: "Project One",
+    description: "A short description of this project.",
     tags: ["React", "Three.js"],
     link: "#",
   },
   {
-    title: "Project Dua",
-    description: "Deskripsi singkat tentang project ini.",
+    title: "Project Two",
+    description: "A short description of this project.",
     tags: ["TypeScript", "Tailwind"],
     link: "#",
   },
