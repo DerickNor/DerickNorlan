@@ -5,3 +5,10 @@ export interface Project {
   link?: string;
   image?: string;
 }
+
+export interface Skill {
+  /** teks pendek di atas tombol keyboard */
+  label: string;
+  name: string;
+  description: string;
+}
