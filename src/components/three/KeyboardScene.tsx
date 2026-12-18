@@ -1,6 +1,6 @@
 import { Canvas } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
 import Keyboard from "./Keyboard";
+import StudioLights from "./StudioLights";
 import type { ComponentProps } from "react";
 
 type Props = ComponentProps<typeof Keyboard> & { frameloop?: "always" | "never" };
@@ -17,7 +17,7 @@ export default function KeyboardScene({ frameloop = "always", ...keyboard }: Pro
       <directionalLight position={[3, 6, 4]} intensity={1.5} />
       <pointLight position={[0, 1.5, 0]} color="#7c5cff" intensity={6} distance={6} />
       <Keyboard {...keyboard} />
-      <Environment preset="city" />
+      <StudioLights />
     </Canvas>
   );
 }

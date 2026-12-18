@@ -1,14 +1,10 @@
-import { lazy, type MouseEvent } from "react";
+import { type MouseEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { useInView } from "@/hooks/useInView";
 import GlassChip from "@/components/ui/GlassChip";
-import Safe3D from "@/components/three/Safe3D";
+import GlyphField from "@/components/ui/GlyphField";
 
-// Lazy-load supaya Three.js tidak memperlambat first paint
-const HeroScene = lazy(() => import("@/components/three/HeroScene"));
 
 export default function Hero() {
-  const [canvasRef, inView] = useInView<HTMLDivElement>();
   const reduce = useReducedMotion();
 
   // Parallax: tiap layer bergerak dengan kecepatan berbeda → terasa ada kedalaman
@@ -33,7 +29,7 @@ export default function Hero() {
       <motion.p
         aria-hidden
         style={{ x: bgX }}
-        className="text-outline pointer-events-none absolute inset-x-0 bottom-[6%] select-none text-center text-[15vw] leading-none font-black tracking-normal"
+        className="text-outline pointer-events-none absolute inset-x-0 bottom-[6%] select-none text-center text-[15vw] leading-none font-black tracking-wide"
       >
         DEVELOPER
       </motion.p>
@@ -53,14 +49,12 @@ export default function Hero() {
           </a>
         </motion.div>
 
-        {/* Komposisi visual: glow → karakter 3D + objek kaca → label kaca */}
-        <div ref={canvasRef} className="relative h-[520px] md:h-[680px]">
+        {/* Komposisi visual: glow → lapangan karakter interaktif → label kaca */}
+        <div className="relative h-[520px] md:h-[680px]">
           <div className="hero-glow absolute inset-0" />
 
-          <div className="absolute -inset-x-16 -inset-y-12">
-            <Safe3D>
-              <HeroScene frameloop={inView ? "always" : "never"} />
-            </Safe3D>
+          <div className="absolute -inset-x-6 inset-y-6">
+            <GlyphField />
           </div>
 
           <motion.div style={{ x: chipX, y: chipY }} className="pointer-events-none absolute inset-0">
@@ -71,7 +65,7 @@ export default function Hero() {
               </span>
               Learner @ Apple Developer Academy
             </GlassChip>
-            <GlassChip className="right-0 top-[46%]" delay={1}>
+            <GlassChip className="right-0 top-[8%]" delay={1}>
               iOS Developer
             </GlassChip>
             <GlassChip className="bottom-[18%] left-[4%]" delay={1.2}>
