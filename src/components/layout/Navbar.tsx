@@ -1,4 +1,4 @@
-const links = ["about", "projects", "contact"];
+const links = ["about", "skills", "projects", "contact"];
 
 export default function Navbar() {
   return (
