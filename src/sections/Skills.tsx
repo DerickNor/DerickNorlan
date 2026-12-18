@@ -18,7 +18,7 @@ export default function Skills() {
         My stack as a solar system: each orbit is a different part of what I do. Hover a planet to explore.
       </p>
 
-      <div className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
+      <div className="grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
         <div className="relative h-[360px] md:h-[480px]">
           <SolarSystem skills={skills} active={active} onHover={setHovered} onSelect={setSelected} />
         </div>
@@ -50,7 +50,7 @@ export default function Skills() {
                 <p className="mb-2 text-xs uppercase tracking-[0.2em] text-muted">
                   {orbit}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {skills.map((s, i) =>
                     s.orbit !== o ? null : (
                       <button
@@ -59,7 +59,7 @@ export default function Skills() {
                         onMouseEnter={() => setHovered(i)}
                         onMouseLeave={() => setHovered(null)}
                         aria-pressed={selected === i}
-                        className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition ${
+                        className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition ${
                           active === i ? "border-white/30 bg-white/10 text-fg" : "border-white/10 text-muted hover:text-fg"
                         }`}
                       >
