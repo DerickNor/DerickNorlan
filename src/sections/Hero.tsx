@@ -3,7 +3,6 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import GlassChip from "@/components/ui/GlassChip";
 import GlyphField from "@/components/ui/GlyphField";
 
-
 export default function Hero() {
   const reduce = useReducedMotion();
 
@@ -36,6 +35,11 @@ export default function Hero() {
 
       <div className="relative mx-auto grid min-h-screen max-w-6xl items-center gap-6 px-6 pt-24 md:grid-cols-2">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+          {/* badge status */}
+          <span className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-muted backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)]" />
+            Apple Developer Academy Alumni
+          </span>
           <p className="mb-3 text-sm uppercase tracking-[0.2em] text-muted">Hello, I'm</p>
           <h1 className="text-5xl font-bold tracking-tight md:text-7xl">Derick Norlan</h1>
           <p className="mt-6 max-w-md text-lg text-muted">
@@ -49,7 +53,7 @@ export default function Hero() {
           </a>
         </motion.div>
 
-        {/* Komposisi visual: glow → lapangan karakter interaktif → label kaca */}
+        {/* Komposisi visual: glow → lapangan karakter interaktif → label kaca di sudut diagonal */}
         <div className="relative h-[520px] md:h-[680px]">
           <div className="hero-glow absolute inset-0" />
 
@@ -58,17 +62,10 @@ export default function Hero() {
           </div>
 
           <motion.div style={{ x: chipX, y: chipY }} className="pointer-events-none absolute inset-0">
-            <GlassChip className="left-0 top-[18%]" delay={0.8}>
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
-              Learner @ Apple Developer Academy
+            <GlassChip className="right-0 top-[12%]" delay={0.9}>
+              <span className="font-mono text-xs text-accent">{"</>"}</span> iOS Developer
             </GlassChip>
-            <GlassChip className="right-0 top-[8%]" delay={1}>
-              iOS Developer
-            </GlassChip>
-            <GlassChip className="bottom-[18%] left-[4%]" delay={1.2}>
+            <GlassChip className="bottom-[12%] left-0" delay={1.1}>
               <span className="text-accent">✦</span> Based in Indonesia
             </GlassChip>
           </motion.div>
