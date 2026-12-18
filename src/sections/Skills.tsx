@@ -15,11 +15,11 @@ export default function Skills() {
     <section id="skills" className="mx-auto max-w-6xl px-6 py-32">
       <SectionTitle>Skills</SectionTitle>
       <p className="-mt-6 mb-10 max-w-xl text-muted">
-        My stack as a solar system: each orbit is a different part of what I do. Hover a planet to explore.
+        My stack as a solar system: each orbit is a different part of what I do. Hover or tap a logo to explore.
       </p>
 
       <div className="grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
-        <div className="relative h-[360px] md:h-[480px]">
+        <div className="relative h-[290px] sm:h-[360px] md:h-[480px]">
           <SolarSystem skills={skills} active={active} onHover={setHovered} onSelect={setSelected} />
         </div>
 
