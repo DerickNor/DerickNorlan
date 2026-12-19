@@ -40,3 +40,16 @@ body {
 section[id] {
   scroll-margin-top: 5rem;
 }
+
+/* Visible focus ring for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Text selection in the accent color */
+::selection {
+  background: rgb(124 92 255 / 0.45);
+  color: #ffffff;
+}
