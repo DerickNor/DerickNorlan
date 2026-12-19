@@ -12,6 +12,15 @@ Minimalist personal portfolio for an iOS developer and Apple Developer Academy a
 - **Mobile friendly**: a menu button on small screens and a solar system that scales down cleanly
 - **No WebGL required**: both visuals are drawn with Canvas 2D, so they work even with hardware acceleration turned off, and they pause while off screen
 
+## Featured projects
+
+| Project | What it is | Built with |
+| --- | --- | --- |
+| Rush Cut | iOS video editor that auto-trims footage to the spoken parts | Swift, SwiftUI, AVFoundation, WhisperKit |
+| [BeforeFire](https://github.com/A09Final/BeforeFire) | Kitchen fire-prevention system with IoT sensors | Swift, SwiftUI, ESP32, MQTT, Go |
+| [Nomad](https://github.com/deusgvrl/Nomad) | Isometric iOS game | Swift, SpriteKit, GameplayKit |
+| [Garasi Sewa](https://github.com/DerickNor/garasi-sewa) | Garage-rental web app | PHP, Laravel, MariaDB |
+
 ## Tech stack
 
 | Area      | Tools                      |
