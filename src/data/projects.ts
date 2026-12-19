@@ -1,4 +1,4 @@
-import { Brain, Clapperboard, Flame, Gamepad2, Warehouse } from "lucide-static";
+import { Clapperboard, Flame, Gamepad2, Warehouse } from "lucide-static";
 import type { Project } from "@/types";
 
 /**
@@ -59,17 +59,5 @@ export const projects: Project[] = [
       "A Laravel MVC app with a service layer for pricing, availability, payment verification, and extensions, covered by unit and feature tests.",
     stack: ["PHP", "Laravel", "MariaDB", "Tailwind CSS"],
     links: [{ label: "GitHub", href: "https://github.com/DerickNor/garasi-sewa" }],
-  },
-  {
-    title: "Game Project",
-    tagline: "A game I built from scratch, from core mechanics to polish.",
-    accent: "#fbbf24",
-    icon: Gamepad2,
-  },
-  {
-    title: "AI-Powered App",
-    tagline: "An app with AI integration that feels intelligent and responsive.",
-    accent: "#c084fc",
-    icon: Brain,
   },
 ];
