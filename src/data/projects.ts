@@ -1,4 +1,4 @@
-import { Brain, Clapperboard, Gamepad2 } from "lucide-static";
+import { Brain, Clapperboard, Flame, Gamepad2 } from "lucide-static";
 import type { Project } from "@/types";
 
 /**
@@ -18,6 +18,19 @@ export const projects: Project[] = [
     outcome:
       "On-device speech detection with WhisperKit drives a non-destructive auto-trim, plus a timeline editor with undo, audio denoising, background processing, and batch export.",
     stack: ["Swift", "SwiftUI", "AVFoundation", "WhisperKit"],
+  },
+  {
+    title: "BeforeFire",
+    tagline: "A kitchen safety system that warns you about risky conditions before a fire starts.",
+    accent: "#ff5a47",
+    icon: Flame,
+    appIcon: "/images/projects/beforefire.png",
+    problem: "Catch dangerous kitchen situations, like an unattended hot stove, early instead of reacting once there is smoke.",
+    role: "iOS and IoT developer on a team of five; most commits on the sensor firmware.",
+    outcome:
+      "ESP32 sensors stream stove heat, air quality, presence, and room conditions; fuzzy rules assess the kitchen, and the app raises critical alarms, Live Activities, and push alerts through a Go backend.",
+    stack: ["Swift", "SwiftUI", "ESP32", "MQTT", "Go"],
+    links: [{ label: "GitHub", href: "https://github.com/A09Final/BeforeFire" }],
   },
   {
     title: "Game Project",
