@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-static";
 import Icon from "@/components/ui/Icon";
@@ -8,6 +8,22 @@ const links = ["about", "skills", "projects", "contact"];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+
+  // highlight the link of the section currently in view
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    links.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 backdrop-blur-md">
@@ -19,8 +35,15 @@ export default function Navbar() {
         <ul className="hidden gap-6 text-sm text-muted sm:flex">
           {links.map((l) => (
             <li key={l}>
-              <a href={`#${l}`} className="capitalize transition hover:text-fg">
+              <a
+                href={`#${l}`}
+                aria-current={active === l ? "true" : undefined}
+                className={`relative capitalize transition hover:text-fg ${active === l ? "text-fg" : ""}`}
+              >
                 {l}
+                {active === l && (
+                  <motion.span layoutId="nav-dot" className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent" />
+                )}
               </a>
             </li>
           ))}
