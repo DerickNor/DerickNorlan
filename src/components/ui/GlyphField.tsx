@@ -203,6 +203,17 @@ export default function GlyphField({ className = "" }: { className?: string }) {
     wrap.addEventListener("pointermove", onMove);
     wrap.addEventListener("pointerleave", onLeave);
 
+    // "glyph-burst" event: launch a burst of glyphs and decode words right away
+    const onBurst = () => {
+      if (reduce || !n) return;
+      for (let k = 0; k < 70; k++) {
+        const i = (Math.random() * n) | 0;
+        if (vig[i] > 0.4 && lockWord[i] < 0) spawnParticle(i);
+      }
+      nextWordAt = 0;
+    };
+    window.addEventListener("glyph-burst", onBurst);
+
     // ---------- loop ----------
     let raf = 0;
     let visible = true;
@@ -444,6 +455,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
       document.removeEventListener("visibilitychange", onVis);
       wrap.removeEventListener("pointermove", onMove);
       wrap.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("glyph-burst", onBurst);
     };
   }, []);
 
