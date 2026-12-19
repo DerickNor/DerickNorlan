@@ -47,3 +47,9 @@ section[id] {
   outline-offset: 3px;
   border-radius: 6px;
 }
+
+/* Text selection in the accent color */
+::selection {
+  background: rgb(124 92 255 / 0.45);
+  color: #ffffff;
+}
