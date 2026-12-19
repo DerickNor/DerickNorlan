@@ -94,7 +94,7 @@ export default function Projects() {
                   </div>
                 ) : (
                   <p className="mt-8 inline-flex rounded-full border border-white/10 px-3 py-1 text-xs text-muted">
-                    Case study coming soon
+                    {p.note ?? "Case study coming soon"}
                   </p>
                 )}
               </div>
