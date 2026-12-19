@@ -5,6 +5,7 @@ import About from "@/sections/About";
 import Skills from "@/sections/Skills";
 import Projects from "@/sections/Projects";
 import Contact from "@/sections/Contact";
+import TechMarquee from "@/components/ui/TechMarquee";
 import Intro from "@/components/ui/Intro";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import CursorGlow from "@/components/ui/CursorGlow";
@@ -25,6 +26,7 @@ export default function App() {
       <Navbar />
       <main id="top" tabIndex={-1} className="outline-none">
         <Hero />
+        <TechMarquee />
         <About />
         <Skills />
         <Projects />
