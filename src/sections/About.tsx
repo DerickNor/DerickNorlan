@@ -8,7 +8,7 @@ const timeline = [
   {
     icon: GraduationCap,
     title: "Apple Developer Academy",
-    text: "Swift, SwiftUI, and UIKit through Challenge Based Learning. Built a game and an AI-powered app.",
+    text: "Swift, SwiftUI, and UIKit through Challenge Based Learning. Built Nomad, Rush Cut, and BeforeFire.",
   },
   { icon: Sparkles, title: "Now", text: "iOS development, and exploring where mobile, AI, and IoT meet." },
 ];
@@ -33,7 +33,9 @@ export default function About() {
             Challenge Based Learning: start from a real problem, then ideate, prototype, and iterate with a team.
           </p>
           <p>
-            I've built a game from scratch and an app with AI integration. Now I'm exploring where{" "}
+            I've built <span className="text-fg">Nomad</span>, an isometric iOS game, and{" "}
+            <span className="text-fg">Rush Cut</span>, a video editor that trims footage with on-device AI, and worked on{" "}
+            <span className="text-fg">BeforeFire</span>, a kitchen safety system with IoT sensors. Now I'm exploring where{" "}
             <span className="text-fg">mobile, AI, and IoT</span> meet: systems that sense, learn, and respond in the
             real world, not just on a screen.
           </p>
