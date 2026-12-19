@@ -9,6 +9,7 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     title: "Rush Cut",
+    categories: ["iOS", "AI"],
     tagline: "An iOS video editor that auto-trims your footage, keeping only the moments where people speak.",
     accent: "#9b8cff",
     icon: Clapperboard,
@@ -22,6 +23,7 @@ export const projects: Project[] = [
   },
   {
     title: "BeforeFire",
+    categories: ["iOS", "IoT"],
     tagline: "A kitchen safety system that warns you about risky conditions before a fire starts.",
     accent: "#ff5a47",
     icon: Flame,
@@ -35,6 +37,7 @@ export const projects: Project[] = [
   },
   {
     title: "Nomad",
+    categories: ["iOS", "Game"],
     tagline: "An isometric iOS game: ride a vehicle and find your line through a moving world.",
     accent: "#e5903f",
     icon: Gamepad2,
@@ -48,6 +51,7 @@ export const projects: Project[] = [
   },
   {
     title: "Garasi Sewa",
+    categories: ["Web"],
     tagline: "A web app for renting vehicle garages by the day or by the month.",
     accent: "#34d399",
     icon: Warehouse,
