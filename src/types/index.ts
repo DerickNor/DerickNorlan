@@ -20,6 +20,8 @@ export interface Project {
   outcome?: string;
   stack?: string[];
   links?: { label: string; href: string }[];
+  /** shown instead of link buttons when there are none, e.g. "Source code is private" */
+  note?: string;
 }
 
 export interface Skill {

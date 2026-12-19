@@ -18,6 +18,7 @@ export const projects: Project[] = [
     outcome:
       "On-device speech detection with WhisperKit drives a non-destructive auto-trim, plus a timeline editor with undo, audio denoising, background processing, and batch export.",
     stack: ["Swift", "SwiftUI", "AVFoundation", "WhisperKit"],
+    note: "Source code is private",
   },
   {
     title: "BeforeFire",
