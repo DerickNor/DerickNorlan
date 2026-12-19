@@ -33,6 +33,19 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", href: "https://github.com/A09Final/BeforeFire" }],
   },
   {
+    title: "Nomad",
+    tagline: "An isometric iOS game: ride a vehicle and find your line through a moving world.",
+    accent: "#e5903f",
+    icon: Gamepad2,
+    appIcon: "/images/projects/nomad.png",
+    problem: "Make a small mobile game feel tactile and readable while keeping the gameplay code data-driven.",
+    role: "Game developer and top contributor on a team of five at Apple Developer Academy.",
+    outcome:
+      "Entity-component-system gameplay with GameplayKit, touch-driven steering, procedural row spawning, and dedicated collision, latch, and launch systems.",
+    stack: ["Swift", "SpriteKit", "GameplayKit"],
+    links: [{ label: "GitHub", href: "https://github.com/deusgvrl/Nomad" }],
+  },
+  {
     title: "Game Project",
     tagline: "A game I built from scratch, from core mechanics to polish.",
     accent: "#fbbf24",
