@@ -27,8 +27,18 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6 }}
-              className="relative grid items-center gap-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-8 md:grid-cols-[auto_1fr] md:gap-14 md:p-12"
+              onMouseMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+                e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+              }}
+              className="group relative grid items-center gap-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-8 transition-colors hover:border-white/20 md:grid-cols-[auto_1fr] md:gap-14 md:p-12"
             >
+              {/* spotlight that follows the mouse */}
+              <div
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                style={{ background: `radial-gradient(420px circle at var(--mx) var(--my), ${p.accent}1f, transparent 65%)` }}
+              />
               {/* accent glow */}
               <div
                 className="pointer-events-none absolute -top-32 h-72 w-72 rounded-full blur-3xl"
