@@ -2,6 +2,14 @@ import { motion } from "motion/react";
 import { GraduationCap, School, Sparkles } from "lucide-static";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Icon from "@/components/ui/Icon";
+import CountUp from "@/components/ui/CountUp";
+
+// Counted from the GitHub repos of the featured projects
+const stats = [
+  { value: 4, suffix: "", label: "featured projects" },
+  { value: 280, suffix: "+", label: "commits across them" },
+  { value: 3, suffix: "", label: "team projects" },
+];
 
 const timeline = [
   { icon: School, title: "College", text: "Web and app projects outside the Apple ecosystem, built end-to-end." },
@@ -39,6 +47,20 @@ export default function About() {
             <span className="text-fg">mobile, AI, and IoT</span> meet: systems that sense, learn, and respond in the
             real world, not just on a screen.
           </p>
+
+          <dl className="grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
+            {stats.map((st) => (
+              <div key={st.label}>
+                <dt className="sr-only">{st.label}</dt>
+                <dd className="text-3xl font-semibold tracking-tight text-fg md:text-4xl">
+                  <CountUp to={st.value} suffix={st.suffix} />
+                </dd>
+                <p className="mt-1 text-sm text-muted" aria-hidden>
+                  {st.label}
+                </p>
+              </div>
+            ))}
+          </dl>
         </motion.div>
 
         {/* Journey timeline */}
