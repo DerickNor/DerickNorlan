@@ -2,6 +2,8 @@ export interface Project {
   title: string;
   /** one-line pitch */
   tagline: string;
+  /** used by the filter tabs, e.g. ["iOS", "AI"] */
+  categories: string[];
   /** accent color for the card and phone mockup */
   accent: string;
   /** SVG markup shown on the placeholder screen when there is no screenshot or app icon */
