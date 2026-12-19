@@ -4,8 +4,12 @@ export interface Project {
   tagline: string;
   /** accent color for the card and phone mockup */
   accent: string;
-  /** SVG markup shown on the placeholder phone screen when there is no screenshot */
+  /** SVG markup shown on the placeholder screen when there is no screenshot or app icon */
   icon: string;
+  /** app icon image, shown on the placeholder screen, e.g. "/images/projects/app.png" */
+  appIcon?: string;
+  /** "phone" for mobile apps (default), "browser" for web apps */
+  device?: "phone" | "browser";
   /** portrait screenshot in public/images, e.g. "/images/my-app.png" */
   image?: string;
   /** optional case-study details; empty ones are hidden */
