@@ -21,14 +21,14 @@ export const skills: Skill[] = [
   { label: "UIKit", name: "UIKit", orbit: 0, color: "#8b74ff", icon: generic(AppWindow), description: "Fine-grained control over views and app lifecycle." },
   { label: "Xcode", name: "Xcode", orbit: 0, color: hex(siXcode), icon: brand(siXcode), description: "Building, debugging, and shipping iOS apps." },
   // Exploring (middle orbit)
-  { label: "AI", name: "AI Integration", orbit: 1, color: "#c084fc", icon: generic(Brain), description: "Making apps feel intelligent and responsive." },
-  { label: "IoT", name: "IoT", orbit: 1, color: "#34d399", icon: generic(Cpu), description: "Exploring connected devices that sense, learn, and respond." },
-  { label: "Game", name: "Game Development", orbit: 1, color: "#fbbf24", icon: generic(Gamepad2), description: "Built a game from scratch, from mechanics to polish." },
+  { label: "AI", name: "AI Integration", orbit: 1, color: "#c084fc", icon: generic(Brain), description: "On-device speech detection with WhisperKit powers Rush Cut's auto-trim." },
+  { label: "IoT", name: "IoT", orbit: 1, color: "#34d399", icon: generic(Cpu), description: "ESP32 sensor firmware for BeforeFire, streaming kitchen readings over MQTT." },
+  { label: "Game", name: "Game Development", orbit: 1, color: "#fbbf24", icon: generic(Gamepad2), description: "Built Nomad, an isometric iOS game, with SpriteKit and GameplayKit." },
   // Beyond iOS (outer orbit)
   { label: "Flutter", name: "Flutter", orbit: 2, color: "#54c5f8", icon: brand(siFlutter), description: "Cross-platform mobile apps from a single codebase." },
   { label: "Web", name: "Web Development", orbit: 2, color: hex(siHtml5), icon: brand(siHtml5), description: "End-to-end web and app projects since college." },
   { label: "React", name: "React", orbit: 2, color: hex(siReact), icon: brand(siReact), description: "Component-based web UI, like this portfolio." },
-  { label: "PHP", name: "PHP", orbit: 2, color: hex(siPhp), icon: brand(siPhp), description: "Server-side web development and backends." },
+  { label: "PHP", name: "PHP", orbit: 2, color: hex(siPhp), icon: brand(siPhp), description: "Built Garasi Sewa, a garage-rental web app, with Laravel and MariaDB." },
   { label: "TypeScript", name: "TypeScript", orbit: 2, color: hex(siTypescript), icon: brand(siTypescript), description: "Typed JavaScript for safer, cleaner code." },
   { label: "Git", name: "Git", orbit: 2, color: hex(siGit), icon: brand(siGit), description: "Version control and team collaboration." },
 ];
