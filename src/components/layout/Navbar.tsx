@@ -10,6 +10,20 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
 
+  // hide while scrolling down, show again when scrolling up
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      setHidden(y > last && y > 160);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   // highlight the link of the section currently in view
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -26,7 +40,11 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 backdrop-blur-md">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 backdrop-blur-md transition-transform duration-300 ${
+        hidden && !open ? "-translate-y-full" : ""
+      }`}
+    >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <a href="#top" className="whitespace-nowrap font-semibold tracking-tight" onClick={() => setOpen(false)}>
           {profile.name}.
