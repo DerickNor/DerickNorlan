@@ -1,4 +1,4 @@
-import { Brain, Clapperboard, Flame, Gamepad2 } from "lucide-static";
+import { Brain, Clapperboard, Flame, Gamepad2, Warehouse } from "lucide-static";
 import type { Project } from "@/types";
 
 /**
@@ -44,6 +44,21 @@ export const projects: Project[] = [
       "Entity-component-system gameplay with GameplayKit, touch-driven steering, procedural row spawning, and dedicated collision, latch, and launch systems.",
     stack: ["Swift", "SpriteKit", "GameplayKit"],
     links: [{ label: "GitHub", href: "https://github.com/deusgvrl/Nomad" }],
+  },
+  {
+    title: "Garasi Sewa",
+    tagline: "A web app for renting vehicle garages by the day or by the month.",
+    accent: "#34d399",
+    icon: Warehouse,
+    device: "browser",
+    previewUrl: "localhost:8000",
+    problem:
+      "Renters need a garage that fits their vehicle, and admins need to verify sign-ups and payments, handle extensions, and see reports.",
+    role: "Solo full-stack developer.",
+    outcome:
+      "A Laravel MVC app with a service layer for pricing, availability, payment verification, and extensions, covered by unit and feature tests.",
+    stack: ["PHP", "Laravel", "MariaDB", "Tailwind CSS"],
+    links: [{ label: "GitHub", href: "https://github.com/DerickNor/garasi-sewa" }],
   },
   {
     title: "Game Project",
