@@ -3,7 +3,6 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import GlassChip from "@/components/ui/GlassChip";
 import GlyphField from "@/components/ui/GlyphField";
 import RotatingRole from "@/components/ui/RotatingRole";
-import ScrollHint from "@/components/ui/ScrollHint";
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -74,8 +73,6 @@ export default function Hero() {
           </motion.div>
         </div>
       </div>
-
-      <ScrollHint />
 
       {/* Smooth fade into the next section */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-bg" />

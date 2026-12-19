@@ -5,7 +5,6 @@ import About from "@/sections/About";
 import Skills from "@/sections/Skills";
 import Projects from "@/sections/Projects";
 import Contact from "@/sections/Contact";
-import TechMarquee from "@/components/ui/TechMarquee";
 import { useKonami } from "@/hooks/useKonami";
 
 // Konami code: scroll to the hero and make the glyph field burst
@@ -35,7 +34,6 @@ export default function App() {
       <Navbar />
       <main id="top" tabIndex={-1} className="outline-none">
         <Hero />
-        <TechMarquee />
         <About />
         <Skills />
         <Projects />
