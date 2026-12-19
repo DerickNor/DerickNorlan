@@ -13,7 +13,7 @@ export const projects: Project[] = [
     tagline: "An iOS video editor that auto-trims your footage, keeping only the moments where people speak.",
     accent: "#9b8cff",
     icon: Clapperboard,
-    appIcon: "/images/projects/rush-cut.png",
+    appIcon: "/images/projects/rush-cut.webp",
     problem: "Cutting long raw footage down to the parts that matter means hours of scrubbing through silence.",
     role: "iOS developer on a team of three at Apple Developer Academy.",
     outcome:
@@ -27,7 +27,7 @@ export const projects: Project[] = [
     tagline: "A kitchen safety system that warns you about risky conditions before a fire starts.",
     accent: "#ff5a47",
     icon: Flame,
-    appIcon: "/images/projects/beforefire.png",
+    appIcon: "/images/projects/beforefire.webp",
     problem: "Catch dangerous kitchen situations, like an unattended hot stove, early instead of reacting once there is smoke.",
     role: "iOS and IoT developer on a team of five; most commits on the sensor firmware.",
     outcome:
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     tagline: "An isometric iOS game: ride a vehicle and find your line through a moving world.",
     accent: "#e5903f",
     icon: Gamepad2,
-    appIcon: "/images/projects/nomad.png",
+    appIcon: "/images/projects/nomad.webp",
     problem: "Make a small mobile game feel tactile and readable while keeping the gameplay code data-driven.",
     role: "Game developer and top contributor on a team of five at Apple Developer Academy.",
     outcome:
