@@ -6,11 +6,13 @@ interface Props {
   image?: string;
   /** icon for the placeholder screen when there is no screenshot */
   icon: string;
+  /** app icon image, preferred over `icon` on the placeholder screen */
+  appIcon?: string;
   alt: string;
 }
 
 /** Minimal iPhone-style frame. Shows a screenshot, or a stylized placeholder screen. */
-export default function PhoneMockup({ accent, image, icon, alt }: Props) {
+export default function PhoneMockup({ accent, image, icon, appIcon, alt }: Props) {
   return (
     <div
       className="relative mx-auto aspect-[9/19.5] w-48 rounded-[2.4rem] border border-white/15 bg-[#0d0d10] p-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] md:w-56"
@@ -28,9 +30,19 @@ export default function PhoneMockup({ accent, image, icon, alt }: Props) {
             className="flex h-full w-full flex-col p-4 pt-12"
             style={{ background: `radial-gradient(120% 80% at 50% 0%, ${accent}33, transparent 60%)` }}
           >
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
-              <Icon svg={icon} className="h-8 w-8" style={{ color: accent }} />
-            </div>
+            {appIcon ? (
+              <img
+                src={appIcon}
+                alt=""
+                className="mx-auto mb-6 h-16 w-16 rounded-2xl shadow-lg"
+                style={{ boxShadow: `0 10px 30px -8px ${accent}88` }}
+                loading="lazy"
+              />
+            ) : (
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                <Icon svg={icon} className="h-8 w-8" style={{ color: accent }} />
+              </div>
+            )}
             {/* skeleton UI */}
             <div className="mx-auto mb-6 h-2 w-24 rounded-full bg-white/20" />
             {[0.9, 0.7, 0.8].map((w, i) => (
