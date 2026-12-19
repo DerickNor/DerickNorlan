@@ -35,3 +35,8 @@ body {
   color: transparent;
   -webkit-text-stroke: 1px rgb(255 255 255 / 0.08);
 }
+
+/* Anchor links land below the fixed navbar instead of under it */
+section[id] {
+  scroll-margin-top: 5rem;
+}
