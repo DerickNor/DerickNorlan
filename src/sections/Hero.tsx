@@ -2,6 +2,7 @@ import { type MouseEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import GlassChip from "@/components/ui/GlassChip";
 import GlyphField from "@/components/ui/GlyphField";
+import RotatingRole from "@/components/ui/RotatingRole";
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -45,6 +46,7 @@ export default function Hero() {
           <p className="mt-6 max-w-md text-lg text-muted">
             iOS developer building apps that feel intelligent, and exploring where mobile, AI, and IoT meet.
           </p>
+          <RotatingRole />
           <a
             href="#projects"
             className="mt-8 inline-block rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg transition hover:opacity-80"
