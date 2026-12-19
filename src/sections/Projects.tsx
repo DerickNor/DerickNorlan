@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-static";
 import SectionTitle from "@/components/ui/SectionTitle";
 import PhoneMockup from "@/components/ui/PhoneMockup";
+import BrowserMockup from "@/components/ui/BrowserMockup";
 import Icon from "@/components/ui/Icon";
 import { projects } from "@/data/projects";
 
@@ -26,7 +27,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6 }}
-              className="relative grid items-center gap-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-8 md:grid-cols-[auto_1fr] md:p-12"
+              className="relative grid items-center gap-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-8 md:grid-cols-[auto_1fr] md:gap-14 md:p-12"
             >
               {/* accent glow */}
               <div
@@ -35,7 +36,17 @@ export default function Projects() {
               />
 
               <div className={flip ? "md:order-2" : ""}>
-                <PhoneMockup accent={p.accent} image={p.image} icon={p.icon} alt={`${p.title} screenshot`} />
+                {p.device === "browser" ? (
+                  <BrowserMockup
+                    accent={p.accent}
+                    image={p.image}
+                    icon={p.icon}
+                    url={p.previewUrl ?? p.title.toLowerCase()}
+                    alt={`${p.title} screenshot`}
+                  />
+                ) : (
+                  <PhoneMockup accent={p.accent} image={p.image} icon={p.icon} appIcon={p.appIcon} alt={`${p.title} screenshot`} />
+                )}
               </div>
 
               <div className={`relative ${flip ? "md:order-1" : ""}`}>

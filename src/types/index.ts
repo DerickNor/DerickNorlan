@@ -10,6 +10,8 @@ export interface Project {
   appIcon?: string;
   /** "phone" for mobile apps (default), "browser" for web apps */
   device?: "phone" | "browser";
+  /** address shown in the browser mockup's address bar */
+  previewUrl?: string;
   /** portrait screenshot in public/images, e.g. "/images/my-app.png" */
   image?: string;
   /** optional case-study details; empty ones are hidden */
