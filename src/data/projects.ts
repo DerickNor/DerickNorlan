@@ -16,7 +16,7 @@ export const projects: Project[] = [
       "Connected the iOS app to the sensors: live readings on the Monitor screen, and linking or disconnecting devices in Settings.",
     ],
     appIcon: "/images/projects/beforefire.webp",
-    stack: ["Swift", "SwiftUI", "ESP32", "MQTT", "Go"],
+    stack: ["Swift", "SwiftUI", "ESP32", "HomeKit", "MQTT", "Go"],
     links: [{ label: "GitHub", href: "https://github.com/A09Final/BeforeFire" }],
   },
   {
