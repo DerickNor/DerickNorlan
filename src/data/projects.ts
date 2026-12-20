@@ -44,7 +44,7 @@ export const projects: Project[] = [
     ],
     appIcon: "/images/projects/rush-cut.webp",
     stack: ["Swift", "SwiftUI", "AVFoundation", "WhisperKit"],
-    note: "Source code is private",
+    note: "Private repo",
   },
   {
     title: "Nomad",
