@@ -9,6 +9,14 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     title: "Rush Cut",
+    summary: "A video editor that cuts the silence out of raw footage, using Whisper on the phone.",
+    context: "Apple Developer Academy · team of 3",
+    date: "Jul 2026",
+    contributions: [
+      "Built the timeline editor: trimming with auto-scroll, zoom to a selected clip, and a 1-second minimum clip length.",
+      "Made undo and redo survive app restarts with SwiftData, including the zoom level.",
+      "Got playback to a steady 60 fps by generating filmstrip thumbnails ahead of time, and added VoiceOver and Dynamic Type support.",
+    ],
     categories: ["iOS", "AI"],
     tagline: "An iOS video editor that auto-trims your footage, keeping only the moments where people speak.",
     accent: "#9b8cff",
@@ -23,6 +31,14 @@ export const projects: Project[] = [
   },
   {
     title: "BeforeFire",
+    summary: "A kitchen sensor that warns you about an unattended stove before it becomes a fire.",
+    context: "Apple Developer Academy · team of 5",
+    date: "Nov 2026",
+    contributions: [
+      "Wrote the ESP32 sensor firmware: a thermal camera over the stove, a calibrated air-quality sensor, and radar presence detection.",
+      "Set up the sensor and alarm over Bluetooth Wi-Fi provisioning, and added them to Apple Home with HomeSpan.",
+      "Connected the iOS app to the sensors: live readings on the Monitor screen, and linking or disconnecting devices in Settings.",
+    ],
     categories: ["iOS", "IoT"],
     tagline: "A kitchen safety system that warns you about risky conditions before a fire starts.",
     accent: "#ff5a47",
@@ -37,6 +53,14 @@ export const projects: Project[] = [
   },
   {
     title: "Nomad",
+    summary: "An isometric iOS game about steering, jumping, and latching onto moving vehicles.",
+    context: "Apple Developer Academy · team of 5",
+    date: "May 2026",
+    contributions: [
+      "Wrote vehicle spawning and the car speed system, and kept latching in sync with moving cars.",
+      "Built the start screen (hold to start), the pause menu with a resume countdown, and the settings overlay.",
+      "Made the interactive tutorials for steering, jumping, and latching.",
+    ],
     categories: ["iOS", "Game"],
     tagline: "An isometric iOS game: ride a vehicle and find your line through a moving world.",
     accent: "#e5903f",
@@ -51,6 +75,14 @@ export const projects: Project[] = [
   },
   {
     title: "Garasi Sewa",
+    summary: "A garage-rental web app I built on my own for a programming competency exam.",
+    context: "Competency exam · solo",
+    date: "Nov 2026",
+    contributions: [
+      "Built the rental flow from booking to payment-proof verification, with garages freed automatically when a rental ends.",
+      "Wrote the pricing for daily, monthly, and extended rentals, plus admin reports by month, day, garage type, and renter.",
+      "Drew the use-case, class, and ER diagrams, and tested two bookings arriving at the same time.",
+    ],
     categories: ["Web"],
     tagline: "A web app for renting vehicle garages by the day or by the month.",
     accent: "#34d399",

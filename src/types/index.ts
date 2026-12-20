@@ -1,5 +1,13 @@
 export interface Project {
   title: string;
+  /** one plain sentence about what the app is */
+  summary?: string;
+  /** where and with whom, e.g. "Apple Developer Academy · team of 5" */
+  context?: string;
+  /** month it was built, e.g. "Nov 2026" */
+  date?: string;
+  /** concrete things I built, taken from my commits */
+  contributions?: string[];
   /** one-line pitch */
   tagline: string;
   /** used by the filter tabs, e.g. ["iOS", "AI"] */
