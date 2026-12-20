@@ -16,7 +16,7 @@ const timeline = [
   {
     icon: GraduationCap,
     title: "Apple Developer Academy",
-    text: "Swift, SwiftUI, and UIKit through Challenge Based Learning. Built Nomad, Rush Cut, and BeforeFire.",
+    text: "Swift, SwiftUI, and UIKit through Challenge Based Learning. Worked in teams on Nomad, Rush Cut, and BeforeFire.",
   },
   { icon: Sparkles, title: "Now", text: "iOS development, and exploring where mobile, AI, and IoT meet." },
 ];
