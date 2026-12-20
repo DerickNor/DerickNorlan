@@ -21,9 +21,9 @@ export const skills: Skill[] = [
   { label: "UIKit", name: "UIKit", orbit: 0, color: "#8b74ff", icon: generic(AppWindow), description: "Fine-grained control over views and app lifecycle." },
   { label: "Xcode", name: "Xcode", orbit: 0, color: hex(siXcode), icon: brand(siXcode), description: "Building, debugging, and shipping iOS apps." },
   // Exploring (middle orbit)
-  { label: "AI", name: "AI Integration", orbit: 1, color: "#c084fc", icon: generic(Brain), description: "On-device speech detection with WhisperKit powers Rush Cut's auto-trim." },
+  { label: "AI", name: "AI Integration", orbit: 1, color: "#c084fc", icon: generic(Brain), description: "Worked on Rush Cut, a video editor built around on-device Whisper speech detection." },
   { label: "IoT", name: "IoT", orbit: 1, color: "#34d399", icon: generic(Cpu), description: "ESP32 sensor firmware for BeforeFire, streaming kitchen readings over MQTT." },
-  { label: "Game", name: "Game Development", orbit: 1, color: "#fbbf24", icon: generic(Gamepad2), description: "Built Nomad, an isometric iOS game, with SpriteKit and GameplayKit." },
+  { label: "Game", name: "Game Development", orbit: 1, color: "#fbbf24", icon: generic(Gamepad2), description: "Built gameplay systems, menus, and tutorials for Nomad, an isometric SpriteKit game." },
   // Beyond iOS (outer orbit)
   { label: "Flutter", name: "Flutter", orbit: 2, color: "#54c5f8", icon: brand(siFlutter), description: "Cross-platform mobile apps from a single codebase." },
   { label: "Web", name: "Web Development", orbit: 2, color: hex(siHtml5), icon: brand(siHtml5), description: "End-to-end web and app projects since college." },
