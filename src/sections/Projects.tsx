@@ -87,7 +87,11 @@ export default function Projects() {
 
               <p className="mt-6 text-sm text-muted">{p.stack.join(" · ")}</p>
 
-              <div className="mt-6 text-sm">
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                <span className="text-muted">
+                  <span className="font-medium text-fg">{p.myCommits}</span> commits by me
+                  {p.commitsScope ? ` ${p.commitsScope}` : ""}
+                </span>
                 {p.links?.map((l) => (
                   <a
                     key={l.href}

@@ -22,6 +22,8 @@ export const projects: Project[] = [
       caption: "Illustration from the app's sensor placement guide",
     },
     stack: ["Swift", "SwiftUI", "ESP32", "HomeKit", "MQTT", "Go"],
+    myCommits: 56,
+    commitsScope: "across the app and firmware repos",
     links: [{ label: "GitHub", href: "https://github.com/A09Final/BeforeFire" }],
   },
   {
@@ -40,6 +42,7 @@ export const projects: Project[] = [
       caption: "Part of the database ER diagram",
     },
     stack: ["PHP", "Laravel", "MariaDB", "Tailwind CSS"],
+    myCommits: 75,
     links: [{ label: "GitHub", href: "https://github.com/DerickNor/garasi-sewa" }],
   },
   {
@@ -54,6 +57,7 @@ export const projects: Project[] = [
     ],
     appIcon: "/images/projects/rush-cut.webp",
     stack: ["Swift", "SwiftUI", "SwiftData", "AVFoundation", "WhisperKit"],
+    myCommits: 104,
     note: "Private repo",
   },
   {
@@ -73,6 +77,7 @@ export const projects: Project[] = [
       caption: "Game artwork",
     },
     stack: ["Swift", "SpriteKit", "GameplayKit"],
+    myCommits: 50,
     links: [{ label: "GitHub", href: "https://github.com/deusgvrl/Nomad" }],
   },
 ];
