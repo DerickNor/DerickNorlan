@@ -43,7 +43,7 @@ export const projects: Project[] = [
       "Got playback to a steady 60 fps by generating filmstrip thumbnails ahead of time, and added VoiceOver and Dynamic Type support.",
     ],
     appIcon: "/images/projects/rush-cut.webp",
-    stack: ["Swift", "SwiftUI", "AVFoundation", "WhisperKit"],
+    stack: ["Swift", "SwiftUI", "SwiftData", "AVFoundation", "WhisperKit"],
     note: "Private repo",
   },
   {
