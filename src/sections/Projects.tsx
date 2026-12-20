@@ -1,6 +1,8 @@
 import { motion } from "motion/react";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { projects } from "@/data/projects";
+import { techLogos } from "@/data/techLogos";
+import Icon from "@/components/ui/Icon";
 import type { Project } from "@/types";
 
 /** Initials for projects without an app icon, e.g. "Garasi Sewa" → "GS". */
@@ -85,7 +87,19 @@ export default function Projects() {
                 ))}
               </ul>
 
-              <p className="mt-6 text-sm text-muted">{p.stack.join(" · ")}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {p.stack.map((t) => (
+                  <li
+                    key={t}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-xs text-muted"
+                  >
+                    {techLogos[t] && (
+                      <Icon svg={techLogos[t].svg} className="h-3.5 w-3.5" style={{ color: techLogos[t].color }} />
+                    )}
+                    {t}
+                  </li>
+                ))}
+              </ul>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                 <span className="text-muted">
