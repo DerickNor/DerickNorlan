@@ -11,6 +11,8 @@ export interface Project {
   stack: string[];
   /** app icon image, e.g. "/images/projects/app.webp"; initials are shown when missing */
   appIcon?: string;
+  /** real artwork from the project (screenshot, game art, diagram); the app icon is shown large when missing */
+  media?: { src: string; alt: string; caption: string };
   links?: { label: string; href: string }[];
   /** shown when there are no links, e.g. "Private repo" */
   note?: string;
