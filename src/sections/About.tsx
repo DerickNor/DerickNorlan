@@ -41,9 +41,9 @@ export default function About() {
             Challenge Based Learning: start from a real problem, then ideate, prototype, and iterate with a team.
           </p>
           <p>
-            I've built <span className="text-fg">Nomad</span>, an isometric iOS game, and{" "}
-            <span className="text-fg">Rush Cut</span>, a video editor that trims footage with on-device AI, and worked on{" "}
-            <span className="text-fg">BeforeFire</span>, a kitchen safety system with IoT sensors. Now I'm exploring where{" "}
+            At the Academy I worked in teams on <span className="text-fg">Nomad</span>, an isometric iOS game,{" "}
+            <span className="text-fg">Rush Cut</span>, a video editor built around on-device speech detection, and{" "}
+            <span className="text-fg">BeforeFire</span>, a kitchen safety sensor where I wrote the firmware. Now I'm exploring where{" "}
             <span className="text-fg">mobile, AI, and IoT</span> meet: systems that sense, learn, and respond in the
             real world, not just on a screen.
           </p>
