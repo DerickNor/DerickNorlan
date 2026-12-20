@@ -60,7 +60,7 @@ export default function Projects() {
 
               <p className="mt-8 text-xs uppercase tracking-[0.2em] text-muted">What I did</p>
               <ul className="mt-3 max-w-2xl space-y-2.5">
-                {(p.contributions ?? []).map((c) => (
+                {p.contributions.map((c) => (
                   <li key={c} className="flex gap-3 text-[15px] leading-relaxed text-fg/85">
                     <span aria-hidden className="mt-[0.75em] h-px w-3 shrink-0 bg-white/30" />
                     {c}
@@ -68,7 +68,7 @@ export default function Projects() {
                 ))}
               </ul>
 
-              {p.stack && p.stack.length > 0 && <p className="mt-6 text-sm text-muted">{p.stack.join(" · ")}</p>}
+              <p className="mt-6 text-sm text-muted">{p.stack.join(" · ")}</p>
             </div>
           </motion.article>
         ))}

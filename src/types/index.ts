@@ -1,36 +1,18 @@
 export interface Project {
   title: string;
   /** one plain sentence about what the app is */
-  summary?: string;
+  summary: string;
   /** where and with whom, e.g. "Apple Developer Academy · team of 5" */
-  context?: string;
+  context: string;
   /** month it was built, e.g. "Nov 2026" */
-  date?: string;
+  date: string;
   /** concrete things I built, taken from my commits */
-  contributions?: string[];
-  /** one-line pitch */
-  tagline: string;
-  /** used by the filter tabs, e.g. ["iOS", "AI"] */
-  categories: string[];
-  /** accent color for the card and phone mockup */
-  accent: string;
-  /** SVG markup shown on the placeholder screen when there is no screenshot or app icon */
-  icon: string;
-  /** app icon image, shown on the placeholder screen, e.g. "/images/projects/app.png" */
+  contributions: string[];
+  stack: string[];
+  /** app icon image, e.g. "/images/projects/app.webp"; initials are shown when missing */
   appIcon?: string;
-  /** "phone" for mobile apps (default), "browser" for web apps */
-  device?: "phone" | "browser";
-  /** address shown in the browser mockup's address bar */
-  previewUrl?: string;
-  /** portrait screenshot in public/images, e.g. "/images/my-app.png" */
-  image?: string;
-  /** optional case-study details; empty ones are hidden */
-  problem?: string;
-  role?: string;
-  outcome?: string;
-  stack?: string[];
   links?: { label: string; href: string }[];
-  /** shown instead of link buttons when there are none, e.g. "Source code is private" */
+  /** shown when there are no links, e.g. "Private repo" */
   note?: string;
 }
 
