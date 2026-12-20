@@ -67,9 +67,9 @@ export default function Projects() {
             </div>
 
             <div className="md:order-1">
-              <div className="flex items-center gap-3 text-sm text-muted">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
                 <AppIcon p={p} className="h-9 w-9 rounded-xl text-[11px]" />
-                <span className="text-fg/80">{p.date}</span>
+                <span className="whitespace-nowrap text-fg/80">{p.date}</span>
                 <span aria-hidden>·</span>
                 <span>{p.context}</span>
               </div>
