@@ -16,7 +16,14 @@ export const projects: Project[] = [
       "Connected the iOS app to the sensors: live readings on the Monitor screen, and linking or disconnecting devices in Settings.",
     ],
     appIcon: "/images/projects/beforefire.webp",
+    media: {
+      src: "/images/projects/beforefire-art.webp",
+      alt: "Illustration of a person mounting the BeforeFire sensor above a stove",
+      caption: "Illustration from the app's sensor placement guide",
+    },
     stack: ["Swift", "SwiftUI", "ESP32", "HomeKit", "MQTT", "Go"],
+    myCommits: 56,
+    commitsScope: "across the app and firmware repos",
     links: [{ label: "GitHub", href: "https://github.com/A09Final/BeforeFire" }],
   },
   {
@@ -29,7 +36,13 @@ export const projects: Project[] = [
       "Wrote the pricing for daily, monthly, and extended rentals, plus admin reports by month, day, garage type, and renter.",
       "Drew the use-case, class, and ER diagrams, and tested two bookings arriving at the same time.",
     ],
+    media: {
+      src: "/images/projects/garasi-sewa-erd.webp",
+      alt: "Part of the Garasi Sewa ER diagram showing the users and rentals tables",
+      caption: "Part of the database ER diagram",
+    },
     stack: ["PHP", "Laravel", "MariaDB", "Tailwind CSS"],
+    myCommits: 75,
     links: [{ label: "GitHub", href: "https://github.com/DerickNor/garasi-sewa" }],
   },
   {
@@ -44,6 +57,7 @@ export const projects: Project[] = [
     ],
     appIcon: "/images/projects/rush-cut.webp",
     stack: ["Swift", "SwiftUI", "SwiftData", "AVFoundation", "WhisperKit"],
+    myCommits: 104,
     note: "Private repo",
   },
   {
@@ -57,7 +71,13 @@ export const projects: Project[] = [
       "Made the interactive tutorials for steering, jumping, and latching.",
     ],
     appIcon: "/images/projects/nomad.webp",
+    media: {
+      src: "/images/projects/nomad-art.webp",
+      alt: "Nomad game art: a blocky character jumping between vehicles on a desert road",
+      caption: "Game artwork",
+    },
     stack: ["Swift", "SpriteKit", "GameplayKit"],
+    myCommits: 50,
     links: [{ label: "GitHub", href: "https://github.com/deusgvrl/Nomad" }],
   },
 ];
