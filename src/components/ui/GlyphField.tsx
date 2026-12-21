@@ -390,7 +390,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
       }
 
       // pass 2: brightest cells with glow (shadowBlur is costly, so only a few)
-      ctx.shadowColor = "rgba(150,125,255,0.9)";
+      ctx.shadowColor = "rgba(100,165,255,0.9)";
       for (let g = 0; g < glowCount; g++) {
         const i = glow[g];
         ctx.globalAlpha = Math.min(1, vig[i] + 0.25);
