@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=<>/";
 
@@ -8,13 +9,12 @@ const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=<>/";
  * user prefers reduced motion.
  */
 export function useDecode(text: string, start: boolean, duration = 700) {
+  const reduce = useReducedMotion();
+  const animate = start && !reduce;
   const [out, setOut] = useState(text);
 
   useEffect(() => {
-    if (!start || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setOut(text);
-      return;
-    }
+    if (!animate) return;
     const t0 = performance.now();
     let raf = 0;
     const tick = () => {
@@ -33,7 +33,7 @@ export function useDecode(text: string, start: boolean, duration = 700) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [text, start, duration]);
+  }, [text, animate, duration]);
 
-  return out;
+  return animate ? out : text;
 }

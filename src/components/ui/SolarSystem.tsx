@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { Skill } from "@/types";
 
 /**
@@ -37,7 +37,9 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // keep the latest props readable from the animation loop
   const props = useRef({ skills, active, onHover, onSelect });
-  props.current = { skills, active, onHover, onSelect };
+  useLayoutEffect(() => {
+    props.current = { skills, active, onHover, onSelect };
+  });
 
   useEffect(() => {
     const wrap = wrapRef.current!;
