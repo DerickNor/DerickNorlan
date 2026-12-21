@@ -167,8 +167,8 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
 
       // glass disc, slightly brighter on the side facing the sun
       const disc = ctx.createRadialGradient(p.x + lx * r * 0.5, p.y + ly * r * 0.5, r * 0.1, p.x, p.y, r);
-      disc.addColorStop(0, "rgba(40,34,70,0.95)");
-      disc.addColorStop(1, "rgba(14,12,26,0.95)");
+      disc.addColorStop(0, "rgba(26,38,68,0.95)");
+      disc.addColorStop(1, "rgba(9,13,26,0.95)");
       ctx.fillStyle = disc;
       ctx.beginPath();
       ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
@@ -217,7 +217,7 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
       // label (flips to the left near the right edge); small canvases only label the active badge
       if (W < 560 && !isActive) return;
       ctx.globalAlpha = isActive ? 1 : 0.35 + 0.5 * depth;
-      ctx.fillStyle = isActive ? "#ffffff" : "#d9d6e8";
+      ctx.fillStyle = isActive ? "#ffffff" : "#d4deec";
       ctx.font = `${isActive ? 600 : 500} ${W < 520 ? 11 : 12}px Inter, ui-sans-serif, system-ui, sans-serif`;
       ctx.textBaseline = "middle";
       const gap = r + (isActive ? 13 : 8);
@@ -231,9 +231,9 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
       const pulse = 1 + Math.sin(t * 1.6) * 0.04;
       // corona
       const corona = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 3.4 * pulse);
-      corona.addColorStop(0, "rgba(157,135,255,0.45)");
-      corona.addColorStop(0.4, "rgba(124,92,255,0.15)");
-      corona.addColorStop(1, "rgba(124,92,255,0)");
+      corona.addColorStop(0, "rgba(120,176,255,0.45)");
+      corona.addColorStop(0.4, "rgba(61,139,255,0.15)");
+      corona.addColorStop(1, "rgba(61,139,255,0)");
       ctx.fillStyle = corona;
       ctx.beginPath();
       ctx.arc(cx, cy, R * 3.4 * pulse, 0, Math.PI * 2);
@@ -241,16 +241,16 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
       // core
       const core = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
       core.addColorStop(0, "#ffffff");
-      core.addColorStop(0.45, "#ddd3ff");
-      core.addColorStop(1, "#7c5cff");
-      ctx.shadowColor = "rgba(157,135,255,0.9)";
+      core.addColorStop(0.45, "#d6e7ff");
+      core.addColorStop(1, "#3d8bff");
+      ctx.shadowColor = "rgba(120,176,255,0.9)";
       ctx.shadowBlur = 30 * dpr;
       ctx.fillStyle = core;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
       ctx.fill();
       ctx.shadowBlur = 0;
-      ctx.fillStyle = "#1d1640";
+      ctx.fillStyle = "#0b1d40";
       ctx.font = `700 ${Math.round(R * 0.42)}px Inter, ui-sans-serif, system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -292,7 +292,7 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
       // stars
       for (const s of stars) {
         const a = reduce ? 0.5 : 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
-        ctx.fillStyle = `rgba(220,214,255,${a.toFixed(3)})`;
+        ctx.fillStyle = `rgba(214,230,255,${a.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -310,8 +310,8 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
         const len = 0.35;
         const tx = comet.x - comet.vx * len, ty = comet.y - comet.vy * len;
         const g = ctx.createLinearGradient(comet.x, comet.y, tx, ty);
-        g.addColorStop(0, "rgba(240,236,255,0.9)");
-        g.addColorStop(1, "rgba(157,135,255,0)");
+        g.addColorStop(0, "rgba(236,245,255,0.9)");
+        g.addColorStop(1, "rgba(120,176,255,0)");
         ctx.strokeStyle = g;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -339,7 +339,7 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
       // orbits: back halves first (behind the sun)
       const drawOrbits = (start: number, end: number) => {
         radii.forEach((rx, o) => {
-          ctx.strokeStyle = o === activeOrbit ? "rgba(157,135,255,0.38)" : "rgba(157,135,255,0.16)";
+          ctx.strokeStyle = o === activeOrbit ? "rgba(120,176,255,0.38)" : "rgba(120,176,255,0.16)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.ellipse(cx, cy, rx, rx * tilt, 0, start, end);

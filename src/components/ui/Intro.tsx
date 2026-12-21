@@ -42,7 +42,7 @@ export default function Intro() {
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 1.3, ease: "easeInOut" }}
-            className="h-px w-40 origin-left bg-gradient-to-r from-accent to-[#ff5ca8]"
+            className="h-px w-40 origin-left bg-gradient-to-r from-accent to-[#22d3ee]"
           />
         </motion.div>
       )}

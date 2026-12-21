@@ -4,7 +4,7 @@ Minimalist personal portfolio for an iOS developer and Apple Developer Academy a
 
 ## Features
 
-- **Interactive glyph field (hero)**: shifting purple monospace characters with falling light trails, a mouse lens that enlarges and pushes glyphs outward, glyphs that fly out of the screen, and several hidden words (SWIFTUI, UIKIT, AI × IoT, ...) decoding at once
+- **Interactive glyph field (hero)**: shifting blue monospace characters with falling light trails, a mouse lens that enlarges and pushes glyphs outward, glyphs that fly out of the screen, and several hidden words (SWIFTUI, UIKIT, AI × IoT, ...) decoding at once
 - **Skills solar system**: skill logos orbit an "iOS" sun as glass badges on three tilted orbits (iOS Core, Exploring, Beyond iOS). Hover a logo to slow the system and see its details; the orbit legend also works for touch and keyboard users
 - **Projects**: newest first, each with real artwork from the project (game art, an app illustration, an ER diagram), a one-line summary, what I built (taken from my own commits), my commit count, the stack with logos, and links
 - **About timeline** and a **contact card** whose links (email, GitHub, LinkedIn, CV) come from `src/data/profile.ts`

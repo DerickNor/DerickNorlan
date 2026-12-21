@@ -27,13 +27,13 @@ const LETTER_STAGGER = 0.045; // delay between letters while decoding (s)
 const DECODE_DELAY = 0.25; // scramble phase before the first letter resolves
 const WORD_HOLD = 1.7; // how long a word stays readable
 
-// Palette: dark purple → bright purple → near white (highlights)
+// Palette: deep navy → bright blue → near white (highlights)
 const MAX_B = 1.75;
 const STOPS: [number, [number, number, number]][] = [
-  [0, [38, 31, 72]],
-  [0.5, [88, 72, 170]],
-  [1, [157, 135, 255]],
-  [MAX_B, [246, 243, 255]],
+  [0, [20, 36, 78]],
+  [0.5, [44, 98, 200]],
+  [1, [120, 176, 255]],
+  [MAX_B, [240, 247, 255]],
 ];
 const PALETTE_SIZE = 48;
 const PALETTE = Array.from({ length: PALETTE_SIZE }, (_, i) => {
@@ -390,7 +390,7 @@ export default function GlyphField({ className = "" }: { className?: string }) {
       }
 
       // pass 2: brightest cells with glow (shadowBlur is costly, so only a few)
-      ctx.shadowColor = "rgba(150,125,255,0.9)";
+      ctx.shadowColor = "rgba(100,165,255,0.9)";
       for (let g = 0; g < glowCount; g++) {
         const i = glow[g];
         ctx.globalAlpha = Math.min(1, vig[i] + 0.25);

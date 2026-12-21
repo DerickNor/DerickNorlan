@@ -18,7 +18,7 @@ export const skills: Skill[] = [
   // iOS Core (inner orbit)
   { label: "Swift", name: "Swift", orbit: 0, color: hex(siSwift), icon: brand(siSwift), description: "Main language for building native iOS apps." },
   { label: "SwiftUI", name: "SwiftUI", orbit: 0, color: "#5ac8fa", icon: generic(Layers), description: "Declarative UI for modern, responsive Apple-platform interfaces." },
-  { label: "UIKit", name: "UIKit", orbit: 0, color: "#8b74ff", icon: generic(AppWindow), description: "Fine-grained control over views and app lifecycle." },
+  { label: "UIKit", name: "UIKit", orbit: 0, color: "#60a5fa", icon: generic(AppWindow), description: "Fine-grained control over views and app lifecycle." },
   { label: "Xcode", name: "Xcode", orbit: 0, color: hex(siXcode), icon: brand(siXcode), description: "Building, debugging, and shipping iOS apps." },
   // Exploring (middle orbit)
   { label: "AI", name: "AI Integration", orbit: 1, color: "#c084fc", icon: generic(Brain), description: "Worked on Rush Cut, a video editor built around on-device Whisper speech detection." },

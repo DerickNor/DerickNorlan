@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-/** Soft purple light that trails the mouse, behind the content. Mouse devices only; off with reduced motion. */
+/** Soft blue light that trails the mouse, behind the content. Mouse devices only; off with reduced motion. */
 export default function CursorGlow() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -42,7 +42,7 @@ export default function CursorGlow() {
       ref={ref}
       aria-hidden
       className="pointer-events-none fixed left-0 top-0 -z-10 h-[500px] w-[500px] rounded-full opacity-0 transition-opacity duration-500"
-      style={{ background: "radial-gradient(circle, rgba(124,92,255,0.13), transparent 65%)" }}
+      style={{ background: "radial-gradient(circle, rgba(61,139,255,0.13), transparent 65%)" }}
     />
   );
 }
