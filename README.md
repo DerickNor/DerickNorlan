@@ -1,5 +1,7 @@
 # Derick Norlan — Portfolio
 
+[![CI](https://github.com/DerickNor/DerickNorlan/actions/workflows/ci.yml/badge.svg)](https://github.com/DerickNor/DerickNorlan/actions/workflows/ci.yml)
+
 Minimalist personal portfolio for an iOS developer and Apple Developer Academy alumnus exploring mobile, AI, and IoT.
 
 ## Features
