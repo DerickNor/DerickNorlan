@@ -37,7 +37,7 @@ function Media({ p }: { p: Project }) {
             className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(155,140,255,0.22),transparent_65%)]">
+          <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(120,176,255,0.22),transparent_65%)]">
             <AppIcon p={p} className="h-24 w-24 rounded-[1.6rem] shadow-2xl transition duration-700 group-hover:scale-105" />
           </div>
         )}
