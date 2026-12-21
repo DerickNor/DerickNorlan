@@ -27,13 +27,13 @@ const LETTER_STAGGER = 0.045; // delay between letters while decoding (s)
 const DECODE_DELAY = 0.25; // scramble phase before the first letter resolves
 const WORD_HOLD = 1.7; // how long a word stays readable
 
-// Palette: dark purple → bright purple → near white (highlights)
+// Palette: deep navy → bright blue → near white (highlights)
 const MAX_B = 1.75;
 const STOPS: [number, [number, number, number]][] = [
-  [0, [38, 31, 72]],
-  [0.5, [88, 72, 170]],
-  [1, [157, 135, 255]],
-  [MAX_B, [246, 243, 255]],
+  [0, [20, 36, 78]],
+  [0.5, [44, 98, 200]],
+  [1, [120, 176, 255]],
+  [MAX_B, [240, 247, 255]],
 ];
 const PALETTE_SIZE = 48;
 const PALETTE = Array.from({ length: PALETTE_SIZE }, (_, i) => {
