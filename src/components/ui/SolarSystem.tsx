@@ -339,7 +339,7 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
       // orbits: back halves first (behind the sun)
       const drawOrbits = (start: number, end: number) => {
         radii.forEach((rx, o) => {
-          ctx.strokeStyle = o === activeOrbit ? "rgba(157,135,255,0.38)" : "rgba(157,135,255,0.16)";
+          ctx.strokeStyle = o === activeOrbit ? "rgba(120,176,255,0.38)" : "rgba(120,176,255,0.16)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.ellipse(cx, cy, rx, rx * tilt, 0, start, end);
