@@ -22,11 +22,11 @@ body {
 /* ---------- Hero ---------- */
 
 
-/* Soft purple glow behind the hero visual */
+/* Soft blue glow behind the hero visual */
 .hero-glow {
   background:
-    radial-gradient(circle at 50% 40%, rgb(124 92 255 / 0.35), transparent 55%),
-    radial-gradient(circle at 70% 70%, rgb(255 92 168 / 0.12), transparent 45%);
+    radial-gradient(circle at 50% 40%, rgb(61 139 255 / 0.35), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgb(34 211 238 / 0.12), transparent 45%);
   filter: blur(40px);
 }
 
