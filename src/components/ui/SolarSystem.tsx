@@ -292,7 +292,7 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
       // stars
       for (const s of stars) {
         const a = reduce ? 0.5 : 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
-        ctx.fillStyle = `rgba(220,214,255,${a.toFixed(3)})`;
+        ctx.fillStyle = `rgba(214,230,255,${a.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -310,8 +310,8 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
         const len = 0.35;
         const tx = comet.x - comet.vx * len, ty = comet.y - comet.vy * len;
         const g = ctx.createLinearGradient(comet.x, comet.y, tx, ty);
-        g.addColorStop(0, "rgba(240,236,255,0.9)");
-        g.addColorStop(1, "rgba(157,135,255,0)");
+        g.addColorStop(0, "rgba(236,245,255,0.9)");
+        g.addColorStop(1, "rgba(120,176,255,0)");
         ctx.strokeStyle = g;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
