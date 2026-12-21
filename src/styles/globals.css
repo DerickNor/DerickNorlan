@@ -50,6 +50,6 @@ section[id] {
 
 /* Text selection in the accent color */
 ::selection {
-  background: rgb(124 92 255 / 0.45);
+  background: rgb(61 139 255 / 0.45);
   color: #ffffff;
 }
