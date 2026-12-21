@@ -231,9 +231,9 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
       const pulse = 1 + Math.sin(t * 1.6) * 0.04;
       // corona
       const corona = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 3.4 * pulse);
-      corona.addColorStop(0, "rgba(157,135,255,0.45)");
-      corona.addColorStop(0.4, "rgba(124,92,255,0.15)");
-      corona.addColorStop(1, "rgba(124,92,255,0)");
+      corona.addColorStop(0, "rgba(120,176,255,0.45)");
+      corona.addColorStop(0.4, "rgba(61,139,255,0.15)");
+      corona.addColorStop(1, "rgba(61,139,255,0)");
       ctx.fillStyle = corona;
       ctx.beginPath();
       ctx.arc(cx, cy, R * 3.4 * pulse, 0, Math.PI * 2);
@@ -241,16 +241,16 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
       // core
       const core = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
       core.addColorStop(0, "#ffffff");
-      core.addColorStop(0.45, "#ddd3ff");
-      core.addColorStop(1, "#7c5cff");
-      ctx.shadowColor = "rgba(157,135,255,0.9)";
+      core.addColorStop(0.45, "#d6e7ff");
+      core.addColorStop(1, "#3d8bff");
+      ctx.shadowColor = "rgba(120,176,255,0.9)";
       ctx.shadowBlur = 30 * dpr;
       ctx.fillStyle = core;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
       ctx.fill();
       ctx.shadowBlur = 0;
-      ctx.fillStyle = "#1d1640";
+      ctx.fillStyle = "#0b1d40";
       ctx.font = `700 ${Math.round(R * 0.42)}px Inter, ui-sans-serif, system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
