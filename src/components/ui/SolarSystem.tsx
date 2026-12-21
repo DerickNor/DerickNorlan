@@ -167,8 +167,8 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
 
       // glass disc, slightly brighter on the side facing the sun
       const disc = ctx.createRadialGradient(p.x + lx * r * 0.5, p.y + ly * r * 0.5, r * 0.1, p.x, p.y, r);
-      disc.addColorStop(0, "rgba(40,34,70,0.95)");
-      disc.addColorStop(1, "rgba(14,12,26,0.95)");
+      disc.addColorStop(0, "rgba(26,38,68,0.95)");
+      disc.addColorStop(1, "rgba(9,13,26,0.95)");
       ctx.fillStyle = disc;
       ctx.beginPath();
       ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
@@ -217,7 +217,7 @@ export default function SolarSystem({ skills, active, onHover, onSelect }: Props
       // label (flips to the left near the right edge); small canvases only label the active badge
       if (W < 560 && !isActive) return;
       ctx.globalAlpha = isActive ? 1 : 0.35 + 0.5 * depth;
-      ctx.fillStyle = isActive ? "#ffffff" : "#d9d6e8";
+      ctx.fillStyle = isActive ? "#ffffff" : "#d4deec";
       ctx.font = `${isActive ? 600 : 500} ${W < 520 ? 11 : 12}px Inter, ui-sans-serif, system-ui, sans-serif`;
       ctx.textBaseline = "middle";
       const gap = r + (isActive ? 13 : 8);
