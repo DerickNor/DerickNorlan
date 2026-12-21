@@ -32,14 +32,19 @@ Minimalist personal portfolio for an iOS developer and Apple Developer Academy a
 | Animation | Motion, Canvas 2D          |
 | Icons     | Simple Icons, Lucide       |
 | Font      | Inter (self-hosted)        |
+| Quality   | ESLint, GitHub Actions     |
 
 ## Getting started
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
+npm run dev        # http://localhost:5173
+npm run lint       # ESLint
+npm run typecheck  # TypeScript, no output
+npm run build      # typecheck + production build in dist/
 ```
+
+Every push to `main` and every pull request runs lint, typecheck, and build on GitHub Actions (`.github/workflows/ci.yml`).
 
 ## Project structure
 
