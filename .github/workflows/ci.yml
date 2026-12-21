@@ -18,4 +18,7 @@ jobs:
       - run: npm ci
       - name: Lint
         run: npm run lint
-      - run: npm run build
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build
+        run: npx vite build
